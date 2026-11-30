@@ -16,6 +16,12 @@
 
 ---
 
+### FPGA IEEE1588 PTP
+
+[FPGA IEEE1588 PTP](./papers/2026/FPGA-Based_System_Implementation_of_IEEE_1588_Prec.pdf)
+
+---
+
 ## DAQ Related
 
 ### Intan RHX

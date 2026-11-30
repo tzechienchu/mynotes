@@ -26,6 +26,12 @@ Originally ported from the Amaranth-based amlib utility library, all cores are p
 
 ---
 
+### Drive a SoC through MCP
+
+🌐[Drive a SoC through MCP](https://github.com/enjoy-digital/litex/wiki/LiteX-for-AI-Agents)
+
+---
+
 ### Litex and Efinix 2026-08
 
 - Use Ubuntu 22.04 Python > 3.9

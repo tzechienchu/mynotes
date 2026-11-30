@@ -1,0 +1,69 @@
+vars: {
+  d2-config: {
+    layout-engine: elk
+    theme-id: 300
+  }
+}
+
+direction: up
+
+remote1: "Remote Camera 1" {
+  MAX96717: {
+    I2C_Master
+    MFP
+  }
+  EEPROM
+  PMIC
+  BNO085
+  FPGA
+  
+  BNO085 <-> FPGA: I2C-F
+  PMIC <-> MAX96717.I2C_Master: I2C-Control
+  EEPROM <-> MAX96717.I2C_Master: I2C-Control
+  
+  FPGA -> MAX96717: MIPI CSI-2
+  FPGA <-> MAX96717.MFP: SPI
+  FPGA <-> MAX96717.I2C_Master: I2C-Control
+}
+
+repeater: "Repeater" {
+  MAX96716: {
+    I2C_Slave
+    MFP
+  }
+
+  FPGA
+
+  MAX96717: {
+    I2C_Master
+    MFP
+  }
+  
+  MAX96716 -> FPGA: MIPI CSI-2
+  MAX96716.MFP <-> FPGA: SPI
+  
+  FPGA -> MAX96717: MIPI CSI-2
+  FPGA <-> MAX96717.MFP: SPI
+
+  MAX96716.I2C_Slave <-> FPGA: I2C-Command {
+    style.stroke: red
+  }
+  MAX96716.I2C_Slave <-> MAX96717.I2C_Master: I2C-Control {
+    style.stroke: green
+  }
+}
+
+host: "Host" {
+  MAX96716: {
+    I2C_Slave
+    MFP
+  }
+  FPGA
+  
+  MAX96716.I2C_Slave <-> FPGA: I2C-Control
+  MAX96716 -> FPGA: MIPI CSI-2
+  MAX96716.MFP <-> FPGA: SPI
+}
+
+remote1.MAX96717 <-> repeater.MAX96716: GMSL2 (Coax)
+repeater.MAX96717 <-> host.MAX96716: GMSL2 (Coax)

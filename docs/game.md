@@ -214,6 +214,29 @@ When using the system in handheld mode or with an NS2 Pro Controller, the standa
 
 [龍族教義 2 (Dragon’s Dogma 2) 主線及支線任務圖文攻略 part2](https://www.entertainment14.net/blog/post/110992191-%E9%BE%8D%E6%97%8F%E6%95%99%E7%BE%A9-2-dragons-dogma-2-%E4%B8%BB%E7%B7%9A%E5%8F%8A%E6%94%AF%E7%B7%9A%E4%BB%BB%E5%8B%99%E5%9C%96%E6%96%87%E6%94%BB%E7%95%A5-part2)
 
+### 玩了80小時的遊戲
+
+玩了80小時的遊戲
+地圖上有什麼差不多都知道了
+
+雖然還有好多個洞穴沒去過
+很多的寶物還沒收集到
+
+級數才60 差999還有一個order.
+
+但是好像有了那些也不會太高興
+沒有也不覺得遺憾
+
+如果怪很好殺 任務都解的很完美
+成就100%
+
+似乎沒有那麼有趣
+
+新遊戲
+總是令人有一種愚蠢的雀躍感
+喜歡那個初學的感覺
+明明沒有甚麼 卻是十分開心
+
 ---
 
 ## 薩爾達傳說

@@ -1,0 +1,87 @@
+title: GMSL2 Repeater: Coax -> MAX96716 -> MIPI Split -> MAX96717 -> Coax, IMU -> UART
+
+direction: right
+
+GMSL_SRC: GMSL2 Source\n(remote sensor/serializer over coax) {
+  shape: rectangle
+  style.fill: "#eef6ff"
+}
+
+U1: MAX96716\nGMSL2-in / MIPI-out side {
+  shape: rectangle
+  style.fill: "#fff7e6"
+
+  GMSL_RX: GMSL2 Coax Input
+  MIPI1_OUT: MIPI1 Output\nprimary, to MAX96717
+  MIPI2_OUT: MIPI2 Output\nmirror of MIPI1
+  I2C: I2C SDA/SCL
+  SPI: SPI\nMFP-mappable
+  GPIO: GPIO / MFP functions
+}
+
+U2: MAX96717\nMIPI-in / GMSL2-out side {
+  shape: rectangle
+  style.fill: "#fff7e6"
+
+  MIPI_IN: MIPI D-PHY Input\nfrom MAX96716 MIPI1
+  GMSL_TX: GMSL2 Coax Output
+  I2C: I2C SDA/SCL
+  SPI: SPI\nMFP-mappable
+  GPIO: GPIO / MFP functions
+}
+
+GMSL_SINK: GMSL2 Sink\n(remote deserializer over coax) {
+  shape: rectangle
+  style.fill: "#eef6ff"
+}
+
+FPGA: FPGA {
+  shape: rectangle
+  style.fill: "#f1edff"
+
+  MIPI_RX: MIPI D-PHY RX\nfrom MIPI2 mirror
+  EXTRACT: IMU Data Extraction\nparse IMU payload
+  UART_TX: UART TX
+  SPI_MST: SPI Master\nMFP / regs
+  GPIO_CTL: MFP GPIO control
+  STATUS: LOCK / ERR / INT monitor
+}
+
+UART: Host / Debug Header {
+  shape: rectangle
+  style.fill: "#eef6ff"
+}
+
+GMSL_SRC -> U1.GMSL_RX: GMSL2 Coax
+
+U1.MIPI1_OUT -> U2.MIPI_IN: MIPI1 (primary)
+U2.GMSL_TX -> GMSL_SINK: GMSL2 Coax
+
+U1.MIPI2_OUT -> FPGA.MIPI_RX: MIPI2 (mirror of MIPI1)
+FPGA.MIPI_RX -> FPGA.EXTRACT: captured lanes
+FPGA.EXTRACT -> FPGA.UART_TX: IMU frames
+FPGA.UART_TX -> UART: UART
+
+U1.I2C -> U2.I2C: I2C_SDA / I2C_SCL\ndirect
+
+FPGA.SPI_MST <- U1.SPI: SCLK, MOSI, MISO, CS_N
+FPGA.SPI_MST -> U2.SPI: SCLK, MOSI, MISO, CS_N
+
+FPGA.GPIO_CTL <- U1.GPIO: EN / MFP control
+FPGA.GPIO_CTL -> U2.GPIO: EN / MFP control
+U1.GPIO -> FPGA.STATUS: INT / LOCK / ERR
+U2.GPIO -> FPGA.STATUS: INT / LOCK / ERR
+
+NOTES: |md
+  Notes:
+  - Path: GMSL2 coax in -> MAX96716 -> MIPI1 -> MAX96717 -> GMSL2 coax out.
+  - MIPI2 is a mirror of MIPI1 and feeds the FPGA for IMU data extraction over UART.
+  - Confirm MAX96716 supports MIPI output duplication/mirror mode and which lanes/data types are copied.
+  - Confirm MAX96717 MIPI-input and GMSL2 output configuration and rates.
+  - I2C direct between 96716 and 96717; FPGA controls both via SPI/MFP.
+  - Verify pinouts, MFP muxing, coax termination/equalization, and lane mapping against ADI datasheets.
+  - Power, reset, and strap circuitry intentionally omitted.
+| {
+  shape: rectangle
+  style.fill: "#f5f5f5"
+}

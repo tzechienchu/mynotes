@@ -253,6 +253,36 @@ markdown_extensions:
 
 ---
 
+### Collapse Data
+
+<details>
+<summary>Open Up</summary>
+
+```c
+main() {
+    printf("hello world!");
+}
+```
+
+</details>
+
+```md
+
+<details>
+<summary>Open Up</summary>
+
+```c
+main() {
+    printf("hello world!");
+}
+```
+
+</details>
+
+```
+
+---
+
 ### Markdown Help
 
 [Markdown Doc from codecademy](https://www.codecademy.com/resources/docs/markdown)

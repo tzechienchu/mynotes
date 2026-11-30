@@ -2,6 +2,22 @@
 
 ## 2026
 
+### Markdown 實踐入門
+
+![](../books/images/2026/IMG_0016.jpg)
+
+2026-063
+
+---
+
+### The Sovereign Engineer
+
+![](../books/images/2026/IMG_0534.jpg)
+
+2026-062
+
+---
+
 ### Six Math Essentials
 
 ![](../books/images/2026/IMG_0533.jpg)
