@@ -7,42 +7,43 @@ GMSL_SRC: GMSL2 Source\n(remote sensor/serializer over coax) {
   style.fill: "#eef6ff"
 }
 
-U1: MAX96716\nGMSL2-in / MIPI-out side {
+GMSL_SINK: GMSL2 Sink\n(remote deserializer over coax) {
+  shape: rectangle
+  style.fill: "#eef6ff"
+}
+
+MAX96716: MAX96716\nGMSL2-in / MIPI-out side {
   shape: rectangle
   style.fill: "#fff7e6"
 
   GMSL_RX: GMSL2 Coax Input
-  MIPI1_OUT: MIPI1 Output\nprimary, to MAX96717
-  MIPI2_OUT: MIPI2 Output\nmirror of MIPI1
-  I2C: I2C SDA/SCL
-  SPI: SPI\nMFP-mappable
-  GPIO: GPIO / MFP functions
+  MIPI1_OUT: MIPI1_OUT {D0,D1,D2,D3,CK}
+  MIPI2_OUT: MIPI2_OUT {D0,D1,D2,D3,CK}
+  I2C: I2C_Slave {SDA,SCL}
+  SPI: SPI_Slave {MISO, MOSI, SCLK, BNE, RO}
+  GPIO: GPIO
 }
 
-U2: MAX96717\nMIPI-in / GMSL2-out side {
+MAX96717: MAX96717\nMIPI-in / GMSL2-out side {
   shape: rectangle
   style.fill: "#fff7e6"
 
-  MIPI_IN: MIPI D-PHY Input\nfrom MAX96716 MIPI1
+  MIPI_IN: MIPI_IN {D0,D1,D2,D3,CK}
   GMSL_TX: GMSL2 Coax Output
-  I2C: I2C SDA/SCL
-  SPI: SPI\nMFP-mappable
-  GPIO: GPIO / MFP functions
-}
-
-GMSL_SINK: GMSL2 Sink\n(remote deserializer over coax) {
-  shape: rectangle
-  style.fill: "#eef6ff"
+  I2C: I2C_Master {SDA,SCL}
+  SPI: SPI_Master {MISO, MOSI, SCLK, CS_N}
+  GPIO: GPIO
 }
 
 FPGA: FPGA {
   shape: rectangle
   style.fill: "#f1edff"
 
-  MIPI_RX: MIPI D-PHY RX\nfrom MIPI2 mirror
+  MIPI_RX: MIPI_IN {D0,D1,D2,D3,CK}
   EXTRACT: IMU Data Extraction\nparse IMU payload
   UART_TX: UART TX
-  SPI_MST: SPI Master\nMFP / regs
+  SPI_SLV: SPI_Slave
+  SPI_MST: SPI Master
   GPIO_CTL: MFP GPIO control
   STATUS: LOCK / ERR / INT monitor
 }
@@ -52,25 +53,29 @@ UART: Host / Debug Header {
   style.fill: "#eef6ff"
 }
 
-GMSL_SRC -> U1.GMSL_RX: GMSL2 Coax
+GMSL_SINK -> Host_MAX96716
+GMSL_SRC <- Remote_MAX96717
 
-U1.MIPI1_OUT -> U2.MIPI_IN: MIPI1 (primary)
-U2.GMSL_TX -> GMSL_SINK: GMSL2 Coax
+GMSL_SRC -> MAX96716.GMSL_RX: GMSL2 Coax
+MAX96717.GMSL_TX -> GMSL_SINK: GMSL2 Coax
 
-U1.MIPI2_OUT -> FPGA.MIPI_RX: MIPI2 (mirror of MIPI1)
+MAX96716.MIPI1_OUT -> MAX96717.MIPI_IN: MIPI1 (primary)
+
+
+MAX96716.MIPI2_OUT -> FPGA.MIPI_RX: MIPI2 (mirror of MIPI1)
 FPGA.MIPI_RX -> FPGA.EXTRACT: captured lanes
 FPGA.EXTRACT -> FPGA.UART_TX: IMU frames
 FPGA.UART_TX -> UART: UART
 
-U1.I2C -> U2.I2C: I2C_SDA / I2C_SCL\ndirect
+MAX96716.I2C <- MAX96717.I2C: I2C_SDA / I2C_SCL\ndirect
 
-FPGA.SPI_MST <- U1.SPI: SCLK, MOSI, MISO, CS_N
-FPGA.SPI_MST -> U2.SPI: SCLK, MOSI, MISO, CS_N
+FPGA.SPI_MST -> MAX96716.SPI: SCLK, MOSI, MISO, BNE, RO
+MAX96717.SPI -> FPGA.SPI_SLV: SCLK, MOSI, MISO, CS_N
 
-FPGA.GPIO_CTL <- U1.GPIO: EN / MFP control
-FPGA.GPIO_CTL -> U2.GPIO: EN / MFP control
-U1.GPIO -> FPGA.STATUS: INT / LOCK / ERR
-U2.GPIO -> FPGA.STATUS: INT / LOCK / ERR
+FPGA.GPIO_CTL <-> MAX96716.GPIO: EN / MFP control
+FPGA.GPIO_CTL <-> MAX96717.GPIO: EN / MFP control
+MAX96716.GPIO <- FPGA.STATUS: INT / LOCK / ERR
+MAX96717.GPIO <- FPGA.STATUS: INT / LOCK / ERR
 
 NOTES: |md
   Notes:
