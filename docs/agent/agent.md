@@ -1,0 +1,252 @@
+# Agent 🌐 🎬 💾 📚 📑 🔬
+
+## Ideas
+
+### Agent powered APP
+
+---
+
+## Pi Agent
+
+### Inkling 2 Mini Pi adapter: One-hour Terminal-Bench results
+
+🌐[Inkling 2 Mini Pi adapter: One-hour Terminal-Bench results](https://kingy.ai/blog/inkling-2-mini-pi-adapted/)
+
+The November 30 release from Hugging Face’s Harness Hub, Inkling-2-Mini-pi-adapted, is a small set of additional weights trained for the pi coding agent. It is designed to make the existing model more economical with tool calls and generated text while working through a task. That matters when an agent has a deadline, a limited number of steps or a slow local machine.
+
+---
+
+<!-- ### Blueprint
+
+💾[Blueprint](https://github.com/owainlewis/blueprint)
+
+--- -->
+
+### Pi Extensions
+
+💾[Pi Extensions](https://github.com/owainlewis/pi-extensions)
+
+---
+
+### Flow for Pi
+
+💾[Flow for Pi](https://github.com/owainlewis/pi-dynamic-workflows)
+
+---
+
+### Pi Coding Agent (Full Course)
+
+💾[Pi Coding Agent (Full Course)](https://github.com/owainlewis/youtube-tutorials/tree/main/tutorials/pi-coding-agent-guide)
+
+---
+
+## Reference 🌐 🎬 💾 📚 📑 🔬
+
+### DeepSeek Harness
+
+[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)
+
+---
+
+### Archon Harness
+
+[Archon](https://github.com/coleam00/archon)
+
+The simplest way to build the software that builds your software.
+YAML workflows that can do anything.
+
+---
+
+### Google Harness 2
+
+🌐[Google Harness 2](https://www.aiposthub.com/google-research-harness2-recursive-agent-harnessing-2026/)
+
+💾[Google Harness 2](https://github.com/google-research/harness2?ref=aiposthub.com)
+
+---
+
+### 500+ AI Agent Projects & Use Cases
+
+[500+ AI Agent Projects & Use Cases](https://github.com/ashishpatel26/500-AI-Agents-Projects)
+
+---
+
+### Top 11 Pi Agent Skills Every Developer Must Use
+
+🌐[Top 11 Pi Agent Skills Every Developer Must Use](https://composio.dev/content/top-pi-agent-skills)
+
+---
+
+### PI Architecture EXPLAINED | Agent Loop, Tools, TUI and More
+
+[PI Architecture EXPLAINED | Agent Loop, Tools, TUI and More](https://www.youtube.com/watch?v=gTeujlv8qK0&list=PLR2xX098SBbE&index=15)
+
+---
+
+### Drive a SoC through MCP
+
+🌐[Drive a SoC through MCP](https://github.com/enjoy-digital/litex/wiki/LiteX-for-AI-Agents)
+
+---
+
+### FPGA Agentic AI Resources
+
+[FPGA Agentic AI Resources](https://bard0.com/insights/agentic-ai-resources.html)
+
+---
+
+### Prompts are code, .json/.md files are state
+
+[Prompts are code, .json/.md files are state](https://mariozechner.at/posts/2025-06-02-prompts-are-code/)
+
+---
+
+### A coding agent tuned for small local models, built on top of pi.
+
+[A coding agent tuned for small local models, built on top of pi.](https://github.com/itayinbarr/little-coder)
+
+---
+
+### Learn Harness Engineering
+
+🌐[Learn Harness Engineering](https://walkinglabs.github.io/learn-harness-engineering/en/)
+
+### Gym-Anything: Turn any Software into an Agent Environment
+
+📑[Gym-Anything: Turn any Software into an Agent Environment](https://arxiv.org/abs/2604.06126)
+
+---
+
+### CUA
+
+電腦使用智慧體（CUA，Computer-Using Agent）模型是一類讓 AI 直接透過螢幕畫面、滑鼠點擊與鍵盤輸入來操作電腦圖形介面（GUI）的模型，不依賴專屬 API。
+
+---
+
+### Open Source vs. Proprietary LLMs: A Decision Framework for 2026
+
+[Open Source vs. Proprietary LLMs: A Decision Framework for 2026](https://www.kdnuggets.com/open-source-vs-proprietary-llms-a-decision-framework-for-2026)
+
+---
+
+### Agent Skills
+
+[Agent Skills](https://github.com/addyosmani/agent-skills)
+
+Production-grade engineering skills for AI coding agents.
+
+Skills encode the workflows, quality gates, and best practices that senior engineers use when building software. These ones are packaged so AI agents follow them consistently across every phase of development.
+
+---
+
+### 🌱 Spec Kit
+
+[🌱 Spec Kit](https://github.com/github/spec-kit)
+
+Spec Kit is an open source toolkit that gives AI coding agents structured processes, reusable templates, and documented outcomes. Start with a ready-made process, customize it, or bring your own.
+
+---
+
+### I Asked Kiro to Understand My Verilog Codebase — It Built Me an AI-Powered EDA Assistant
+
+[It Built Me an AI-Powered EDA Assistant](https://dev.to/pawan_fe14d4bbd65e54b9a86/i-asked-kiro-to-understand-my-verilog-codebase-it-built-me-an-ai-powered-eda-assistant-41j4)
+
+---
+
+### OpenCode vs OpenHands: AI Coding Agents Compared
+
+[OpenCode vs OpenHands: AI Coding Agents Compared](https://www.openhands.dev/blog/opencode-vs-openhands)
+
+---
+
+### CMU AI Agents 2026: 6. Agents for Coding and Software Development
+
+🎬[CMU AI Agents 2026: 6. Agents for Coding and Software Development](https://www.youtube.com/watch?v=1BWeH1oOM7k&list=PLSN0qpDfUvTM&index=6)
+
+---
+
+### The 10 Best Claude Code Alternatives in 2026, Compared
+
+🌐[The 10 Best Claude Code Alternatives in 2026, Compared](https://www.openhands.dev/blog/claude-code-alternatives)
+
+---
+
+### Skill Weaver
+
+🌐[Skill Weaver](https://osu-nlp-group.github.io/SkillWeaver/)
+
+### RAG for Agent
+
+Store Agent for different Condition
+
+---
+
+### How to Create Effective Agent Skills
+
+🌐[How to Create Effective Agent Skills](https://www.openhands.dev/blog/20260227-creating-effective-agent-skills)
+
+---
+
+### How to Pick an Open-Source AI Coding Agent: 9 Tools, Four Different Jobs
+
+🌐[How to Pick an Open-Source AI Coding Agent: 9 Tools, Four Different Jobs](https://omidsaffari.com/blog/open-source-ai-coding-agents-guide)
+
+---
+
+### OpenHands Agent
+
+💾[OpenHands Agent](https://github.com/OpenHands)
+
+OpenHands Agent Canvas turns your coding agents into a self-hosted, always-on engineering team. It's a developer control center for starting conversations and automating everyday tasks — like generating reports that publish to Slack or automatically decomposing GitHub issues into tasks.
+
+---
+
+### VerilogCoder
+
+[VerilogCoder](https://github.com/NVlabs/VerilogCoder)
+
+VerilogCoder is an autonomous verilog coding agent that using graph-based planning and AST-based waveform tracing tool. The paper is in [https://arxiv.org/abs/2408.08927v1]. We use Verilog Eval Human v2 benchmarks on (https://github.com/NVlabs/verilog-eval/tree/main/dataset_spec-to-rtl) for experiments.
+
+---
+
+### Verilog Generator
+
+💾[Verilog Generator](https://github.com/Eriemon/verilog-generator)
+
+Verilog Generator is an agent skill for practical Verilog-2001 work. It helps you create a module from a clear requirement, understand an existing RTL design, add semantic comments, repair a problem from real diagnostics, and run the checks that your task actually needs.
+
+---
+
+### mini swe agent
+
+🌐[mini swe agent](https://mini-swe-agent.com/latest/)
+
+The 100 line AI agent that's actually useful
+
+🌐[LiteLLM](https://docs.litellm.ai/)
+
+LiteLLM is one gateway for all your models, tools, and agents. It gives one API to 100+ LLM providers, MCP tools, and A2A agents. It controls keys and budgets, and it records the cost of each request.
+
+🌐[DeepSWE](https://deepswe.datacurve.ai/)
+
+Measuring frontier coding agents on original, long-horizon engineering tasks
+
+---
+
+### CMU 11-768, AI Agents: Fall 2026
+
+🎬[CMU 11-768, AI Agents: Fall 2026](https://www.youtube.com/playlist?list=PLSN0qpDfUvTM)
+
+---
+
+### RocketEDA Engine
+
+💾[RocketEDA Engine](https://github.com/Team-RocketEDA/rocket-engine)
+
+rocket-engine is RocketEDA's headless Python engine for chip-design projects. It owns the shared operation surface, project revisions and events, tool dispatch, capability reporting, and verification evidence used by manual clients and the agent harness.
+
+💾[RocketEDA RocketIDE](https://github.com/Team-RocketEDA/RocketIDE)
+
+RocketIDE is a chip-design workbench where you and an AI agent work on the same project at the same time. You describe what you want; the agent writes the design, runs real EDA tools and explains the result. You watch it take shape, point at what you want changed, and can do all of it by hand. Whether a check passes is decided by the engine's measurements, never by what the agent says.
+
+---
