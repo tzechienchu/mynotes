@@ -1,12 +1,16 @@
 # About Me
 
-## 2026 Plane
+## 2027 Plane
 
-### MCU
+### Agent
 
-- PICO and PIO
-- WCH USB3 Processor
-- ESP32-P4, S3
+- Pi Agent
+- Pi5 MCP Server
+
+### Hardware
+
+- Tiny Tape Out
+- Serdes
 
 ### KiCAD
 
@@ -27,7 +31,9 @@
 
 ### 2026@Kontex
 
-- Fiber Photometry Commutator
+- CCD Based Fiber Photometry Commutator
+- GMSL2 and MIPI based DAQ
+- Pi Agent
 
 ---
 
@@ -67,7 +73,7 @@
 
 ---
 
-### 2021@Kontex,Some Medical Company, Some BioSensor Company
+### 2021@Kontex, A Medical Company, A BioSensor Company
 
 - Rpi as IOT gateway use Nodejs and Rust
 - STM32 LoRaWan IOT Sensor use FreeRTOS

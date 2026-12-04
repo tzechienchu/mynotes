@@ -2,11 +2,11 @@
 
 ## AI Assist Working Enviroment
 
-### What is LLM ?
+### What is Pi Agent ?
 
-### What is Agent ?
+### MCP Server ?
 
-### How to Prompt ? What to Change ? What to Include ?
+### What is LLM Post Training like LoRA ?
 
 ---
 

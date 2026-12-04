@@ -1,46 +1,32 @@
-# Agent 🌐 🎬 💾 📚 📑 🔬
+# Agent Logs 🌐 🎬 💾 📚 📑 🔬
 
-## Ideas
+### Agentic Insanity | Armin Ronacher | DevFest Vienna 2026 Opening Keynote
 
-### Agent powered APP
-
----
-
-## Pi Agent
-
-### Inkling 2 Mini Pi adapter: One-hour Terminal-Bench results
-
-🌐[Inkling 2 Mini Pi adapter: One-hour Terminal-Bench results](https://kingy.ai/blog/inkling-2-mini-pi-adapted/)
-
-The November 30 release from Hugging Face’s Harness Hub, Inkling-2-Mini-pi-adapted, is a small set of additional weights trained for the pi coding agent. It is designed to make the existing model more economical with tool calls and generated text while working through a task. That matters when an agent has a deadline, a limited number of steps or a slow local machine.
+🎬[Agentic Insanity | Armin Ronacher | DevFest Vienna 2026 Opening Keynote](https://www.youtube.com/watch?v=J8wVZKt3Mho)
 
 ---
 
-<!-- ### Blueprint
+### SourceBook for Hermes Desktop
 
-💾[Blueprint](https://github.com/owainlewis/blueprint)
+💾[SourceBook](https://github.com/abundantbeing/sourcebook)
 
---- -->
+Source-grounded research notebooks for Hermes Desktop.
+Collect PDFs, DOCX files, Markdown, CSV tables, JSON, YouTube transcripts, local folders, and web URLs in one local workspace.
+Run on any model configured in Hermes, audit claims and cross-source contradictions, and generate eight interactive Studio formats including 2-host Audio Overviews.
 
-### Pi Extensions
+🌐[Hermes Desktop](https://hermes-agent.nousresearch.com/desktop)
 
-💾[Pi Extensions](https://github.com/owainlewis/pi-extensions)
-
----
-
-### Flow for Pi
-
-💾[Flow for Pi](https://github.com/owainlewis/pi-dynamic-workflows)
+Hermes Desktop 是由 Nous Research 推出的開源 AI 代理人桌面應用程式（MIT 授權），將命令列（CLI）版的 Hermes Agent 帶入圖形化介面（GUI），支援 macOS、Windows 與 Linux。它與終端機版本共用設定、記憶、技能與工作階段，無需帳號即可在本地免費使用，也可連接雲端模型、本地模型（如 Ollama）或遠端主機。
 
 ---
 
-### Pi Coding Agent (Full Course)
+### Give an Agen 10K Tools with Code Mode
 
-💾[Pi Coding Agent (Full Course)](https://github.com/owainlewis/youtube-tutorials/tree/main/tutorials/pi-coding-agent-guide)
+🎬[Give an Agen 10K Tools with Code Mode](https://www.cloudflare.com/connect/2026/session/giving-an-agent-10-000-tools-with-code-mode/)
+
+Cool webpage they got Human--Machine Mode
 
 ---
-
-## Reference 🌐 🎬 💾 📚 📑 🔬
 
 ### DeepSeek Harness
 

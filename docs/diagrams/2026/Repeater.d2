@@ -67,8 +67,6 @@ FPGA.MIPI_RX -> FPGA.EXTRACT: captured lanes
 FPGA.EXTRACT -> FPGA.UART_TX: IMU frames
 FPGA.UART_TX -> UART: UART
 
-MAX96716.I2C <- MAX96717.I2C: I2C_SDA / I2C_SCL\ndirect
-
 FPGA.SPI_MST -> MAX96716.SPI: SCLK, MOSI, MISO, BNE, RO
 MAX96717.SPI -> FPGA.SPI_SLV: SCLK, MOSI, MISO, CS_N
 
@@ -77,6 +75,13 @@ FPGA.GPIO_CTL <-> MAX96717.GPIO: EN / MFP control
 MAX96716.GPIO <- FPGA.STATUS: INT / LOCK / ERR
 MAX96717.GPIO <- FPGA.STATUS: INT / LOCK / ERR
 
+# Direct
+#MAX96716.I2C <- MAX96717.I2C: I2C_SDA / I2C_SCL\ndirect
+
+# InDirect
+MAX96717.I2C -> FPGA.I2C_Slave
+FPGA.I2C_Master -> MAX96716.I2C
+
 NOTES: |md
   Notes:
   - Path: GMSL2 coax in -> MAX96716 -> MIPI1 -> MAX96717 -> GMSL2 coax out.
@@ -84,6 +89,7 @@ NOTES: |md
   - Confirm MAX96716 supports MIPI output duplication/mirror mode and which lanes/data types are copied.
   - Confirm MAX96717 MIPI-input and GMSL2 output configuration and rates.
   - I2C direct between 96716 and 96717; FPGA controls both via SPI/MFP.
+  - I2C pass through FPGA
   - Verify pinouts, MFP muxing, coax termination/equalization, and lane mapping against ADI datasheets.
   - Power, reset, and strap circuitry intentionally omitted.
 | {
