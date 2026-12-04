@@ -1,0 +1,40 @@
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: right
+
+Pi-Extention: {
+    MCP : {
+        Remote do the work
+    }
+
+    Propmt-Templates : {
+        Like a Code Snip
+    }
+    Skill : {
+        Tell Model My Script do the work
+    }
+    Extention : {
+        Listen to Pi Event and do the work
+    }
+    Package : {
+        Propmts
+        Skills
+        Extentions
+    }
+
+    Package.Propmts --> Propmt-Templates
+    Package.Skills --> Skill
+    Package.Extentions --> Extention
+
+    Extention-Persistance : {
+        details
+        pi_appendEntry
+        pi_sendMessage
+        files
+    }
+    Extention --> Extention-Persistance
+}

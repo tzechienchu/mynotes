@@ -1,0 +1,71 @@
+vars: {
+  d2-config: {
+    layout-engine: elk
+    theme-id: 300
+  }
+}
+
+direction: right
+
+remote1: "Remote Camera 1" {
+  MAX96717
+  EEPROM
+  PMIC
+  BNO085
+  FPGA
+  BNO085 <-> FPGA: I2C
+  PMIC <-> MAX96717: I2C
+  EEPROM <-> MAX96717: I2C
+  FPGA <-> MAX96717: MIPI CSI-2
+  FPGA <-> MAX96717: SPI
+  FPGA <-> MAX96717: I2C
+}
+
+remote2: "Remote Camera 2" {
+  MAX96717
+  EEPROM
+  PMIC
+  BNO085
+  FPGA
+  BNO085 <-> FPGA: I2C
+  PMIC <-> MAX96717: I2C
+  EEPROM <-> MAX96717: I2C
+  FPGA <-> MAX96717: MIPI CSI-2
+  FPGA <-> MAX96717: SPI
+  FPGA <-> MAX96717: I2C
+}
+
+remote3: "Remote Camera 3" {
+  MAX96717
+  EEPROM
+  PMIC
+  BNO085
+  FPGA
+  BNO085 <-> FPGA: I2C
+  PMIC <-> MAX96717: I2C
+  EEPROM <-> MAX96717: I2C
+  FPGA <-> MAX96717: MIPI CSI-2
+  FPGA <-> MAX96717: SPI
+  FPGA <-> MAX96717: I2C
+}
+
+remote4: "Remote Camera 4" {
+  MAX96717
+  EEPROM
+  PMIC
+  BNO085
+  FPGA
+  BNO085 <-> FPGA: I2C
+  PMIC <-> MAX96717: I2C
+  EEPROM <-> MAX96717: I2C
+  FPGA <-> MAX96717: MIPI CSI-2
+  FPGA <-> MAX96717: SPI
+  FPGA <-> MAX96717: I2C
+}
+
+MAX96724: "MAX96724 (Quad Deserializer)"
+
+remote1.MAX96717 <-> MAX96724: GMSL2 Link A
+remote2.MAX96717 <-> MAX96724: GMSL2 Link B
+remote3.MAX96717 <-> MAX96724: GMSL2 Link C
+remote4.MAX96717 <-> MAX96724: GMSL2 Link D
