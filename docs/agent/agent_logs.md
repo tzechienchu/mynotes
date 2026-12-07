@@ -1,5 +1,45 @@
 # Agent Logs 🌐 🎬 💾 📚 📑 🔬
 
+## Agent and Harness
+
+### What Is Semantic Routing? Smarter Model Selection for AI Agents
+
+🎬[What Is Semantic Routing? Smarter Model Selection for AI Agents](https://www.youtube.com/watch?v=TmtNq5pELvk)
+
+One LLM shouldn't handle every AI agent request. Grace Ableidinger explains how semantic routing chooses models based on difficulty, reasoning, security, language, and cached context. Learn how smarter routing can reduce cost and latency without sacrificing capability.
+
+---
+
+### Server Site Harness
+
+---
+
+### 10 AI DevTools You’ll Wish You Discovered Earlier
+
+🌐[10 AI DevTools You’ll Wish You Discovered Earlier](https://www.kdnuggets.com/10-ai-devtools-youll-wish-you-discovered-earlier)
+
+Diagram Design is an agent skill that generates professional diagrams for you. It supports 52 diagram types, including system architectures, flowcharts, sequence diagrams, timelines, and data visualizations. Each of these comes with light, dark, and editorial design variants. You can also customize branding and typography.
+
+---
+
+### How to Build a Coding Agent Harness From an Empty Loop
+
+🌐[How to Build a Coding Agent Harness From an Empty Loop](https://tej.as/blog/how-to-build-a-coding-agent-harness)
+
+---
+
+### CMU AI Agents (Fall 2026)
+
+🎬[CMU AI Agents (Fall 2026)](https://www.youtube.com/playlist?list=PLf0BEPn2BGr0)
+
+---
+
+### Harness Engineering
+
+💾[Harness Engineering](https://zhanghandong.github.io/harness-engineering-from-cc-to-ai-coding/en/)
+
+---
+
 ### Agentic Insanity | Armin Ronacher | DevFest Vienna 2026 Opening Keynote
 
 🎬[Agentic Insanity | Armin Ronacher | DevFest Vienna 2026 Opening Keynote](https://www.youtube.com/watch?v=J8wVZKt3Mho)
@@ -20,9 +60,9 @@ Hermes Desktop 是由 Nous Research 推出的開源 AI 代理人桌面應用程�
 
 ---
 
-### Give an Agen 10K Tools with Code Mode
+### Give an Agent 10K Tools with Code Mode
 
-🎬[Give an Agen 10K Tools with Code Mode](https://www.cloudflare.com/connect/2026/session/giving-an-agent-10-000-tools-with-code-mode/)
+🎬[Give an Agent 10K Tools with Code Mode](https://www.cloudflare.com/connect/2026/session/giving-an-agent-10-000-tools-with-code-mode/)
 
 Cool webpage they got Human--Machine Mode
 
@@ -60,12 +100,6 @@ YAML workflows that can do anything.
 ### Top 11 Pi Agent Skills Every Developer Must Use
 
 🌐[Top 11 Pi Agent Skills Every Developer Must Use](https://composio.dev/content/top-pi-agent-skills)
-
----
-
-### PI Architecture EXPLAINED | Agent Loop, Tools, TUI and More
-
-[PI Architecture EXPLAINED | Agent Loop, Tools, TUI and More](https://www.youtube.com/watch?v=gTeujlv8qK0&list=PLR2xX098SBbE&index=15)
 
 ---
 
@@ -187,22 +221,6 @@ OpenHands Agent Canvas turns your coding agents into a self-hosted, always-on en
 
 ---
 
-### VerilogCoder
-
-[VerilogCoder](https://github.com/NVlabs/VerilogCoder)
-
-VerilogCoder is an autonomous verilog coding agent that using graph-based planning and AST-based waveform tracing tool. The paper is in [https://arxiv.org/abs/2408.08927v1]. We use Verilog Eval Human v2 benchmarks on (https://github.com/NVlabs/verilog-eval/tree/main/dataset_spec-to-rtl) for experiments.
-
----
-
-### Verilog Generator
-
-💾[Verilog Generator](https://github.com/Eriemon/verilog-generator)
-
-Verilog Generator is an agent skill for practical Verilog-2001 work. It helps you create a module from a clear requirement, understand an existing RTL design, add semantic comments, repair a problem from real diagnostics, and run the checks that your task actually needs.
-
----
-
 ### mini swe agent
 
 🌐[mini swe agent](https://mini-swe-agent.com/latest/)
@@ -222,6 +240,43 @@ Measuring frontier coding agents on original, long-horizon engineering tasks
 ### CMU 11-768, AI Agents: Fall 2026
 
 🎬[CMU 11-768, AI Agents: Fall 2026](https://www.youtube.com/playlist?list=PLSN0qpDfUvTM)
+
+---
+
+## MCP
+
+### Connecting Raspberry Pi to LLM Agents Through MCP
+
+🌐[Connecting Raspberry Pi to LLM Agents Through MCP](https://www.hackster.io/survivingwithandroid/connecting-raspberry-pi-to-llm-agents-through-mcp-b32390)
+
+---
+
+### Hardware MCP
+
+💾[Hardware MCP](https://github.com/hardware-mcp)
+
+---
+
+### Awesome MCP for Hardware
+
+💾[Awesome MCP for Hardware](https://github.com/beriberikix/awesome-mcp-hardware)
+
+---
+## Agent and Harness for HDL
+
+### VerilogCoder
+
+[VerilogCoder](https://github.com/NVlabs/VerilogCoder)
+
+VerilogCoder is an autonomous verilog coding agent that using graph-based planning and AST-based waveform tracing tool. The paper is in [https://arxiv.org/abs/2408.08927v1]. We use Verilog Eval Human v2 benchmarks on (https://github.com/NVlabs/verilog-eval/tree/main/dataset_spec-to-rtl) for experiments.
+
+---
+
+### Verilog Generator
+
+💾[Verilog Generator](https://github.com/Eriemon/verilog-generator)
+
+Verilog Generator is an agent skill for practical Verilog-2001 work. It helps you create a module from a clear requirement, understand an existing RTL design, add semantic comments, repair a problem from real diagnostics, and run the checks that your task actually needs.
 
 ---
 
