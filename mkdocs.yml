@@ -6,6 +6,7 @@ nav:
   - 'NeedToSolve': './needSolve.md'
   - '2026-December': 'Y2026/Y2026-12.md'
   - 'Books': './books/books.md'
+  - 'Agent': './agent/agent_logs.md'
   - 'Video Lectures': './video_lecture.md'
   - 'Pins': 'pins.md'
   - 'Pico': 'PICO_Resources.md'

@@ -1,5 +1,13 @@
 # Pi Agent 🌐 🎬 💾 📚 📑 🔬
 
+### UniPi for Pi Agent
+
+[UniPi](https://www.npmjs.com/package/@pi-unipi/unipi)
+
+Extensions that make the Pi coding agent finish long work, remember it and show it.
+
+---
+
 ### Pi Agent 101｜02｜Message Flow
 
 [Pi Agent 101｜02｜Message Flow](https://llm101.ai/pi-agent-101-message-flow/)

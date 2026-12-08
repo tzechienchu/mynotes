@@ -1,5 +1,15 @@
 # Video Lectures
 
+## Agent
+
+### CMU AI Agents (Fall 2026)
+
+🎬[CMU AI Agents (Fall 2026)](https://www.youtube.com/playlist?list=PLf0BEPn2BGr0)
+
+![](../images/2026/Screenshot%20from%202026-12-08%2016-21-05.png)
+
+---
+
 ## Politics
 
 ### Marx’s Capital Volume 1, With Paul North

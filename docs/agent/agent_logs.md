@@ -2,6 +2,32 @@
 
 ## Agent and Harness
 
+### CMU AI Agents (Fall 2026)
+
+🎬[CMU AI Agents (Fall 2026)](https://www.youtube.com/playlist?list=PLf0BEPn2BGr0)
+
+![](../images/2026/Screenshot%20from%202026-12-08%2016-21-05.png)
+
+---
+
+### What we learned from building cloud agents
+
+🌐[What we learned from building cloud agents](https://unreallabs.ai/blog/what-we-learned-from-building-cloud-agents)
+
+![](../images/2026/Screenshot%20from%202026-12-08%2015-51-56.png)
+
+---
+
+### Open Knowledge Format OKF
+
+🌐[Open Knowledge Format OKF](https://openknowledgeformat.com/)
+
+OKF represents the metadata, context, and curated insight around data and systems as linked Markdown concept files with YAML frontmatter.
+
+Google Cloud introduced Open Knowledge Format (OKF) to share knowledge about data and systems in linked Markdown files. Our guide to Google Cloud’s Open Knowledge Format explains how it works and links to the current specification.
+
+---
+
 ### What Is Semantic Routing? Smarter Model Selection for AI Agents
 
 🎬[What Is Semantic Routing? Smarter Model Selection for AI Agents](https://www.youtube.com/watch?v=TmtNq5pELvk)
@@ -25,12 +51,6 @@ Diagram Design is an agent skill that generates professional diagrams for you. I
 ### How to Build a Coding Agent Harness From an Empty Loop
 
 🌐[How to Build a Coding Agent Harness From an Empty Loop](https://tej.as/blog/how-to-build-a-coding-agent-harness)
-
----
-
-### CMU AI Agents (Fall 2026)
-
-🎬[CMU AI Agents (Fall 2026)](https://www.youtube.com/playlist?list=PLf0BEPn2BGr0)
 
 ---
 
@@ -262,6 +282,7 @@ Measuring frontier coding agents on original, long-horizon engineering tasks
 💾[Awesome MCP for Hardware](https://github.com/beriberikix/awesome-mcp-hardware)
 
 ---
+
 ## Agent and Harness for HDL
 
 ### VerilogCoder

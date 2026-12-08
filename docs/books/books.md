@@ -2,6 +2,14 @@
 
 ## 2026
 
+### One Step Ahead with AI
+
+![](../books/images/2026/IMG_0018.jpg)
+
+2026-064
+
+---
+
 ### Markdown 實踐入門
 
 ![](../books/images/2026/IMG_0016.jpg)
