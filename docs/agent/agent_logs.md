@@ -2,6 +2,16 @@
 
 ## Agent and Harness
 
+### Agent Memory
+
+🌐[The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory)
+
+🌐[The bitter lesson for agent memory](https://hatchery.build/blog/the-bitter-lesson-for-agent-memory)
+
+🎬[The 3-Tier Architecture That Fixes AI Agent Memory](https://www.youtube.com/watch?v=86mXf3vgb_8)
+
+---
+
 ### CMU AI Agents (Fall 2026)
 
 🎬[CMU AI Agents (Fall 2026)](https://www.youtube.com/playlist?list=PLf0BEPn2BGr0)
@@ -284,6 +294,22 @@ Measuring frontier coding agents on original, long-horizon engineering tasks
 ---
 
 ## Agent and Harness for HDL
+
+### MCP for EDA
+
+[MCP for EDA](https://github.com/ssql2014/mcp4eda)
+
+A comprehensive collection of Model Context Protocol (MCP) servers designed to enhance EDA workflows in Claude Desktop and other MCP-compatible clients.
+
+---
+
+### Waveview with Agent
+
+[Waveview](https://github.com/msyksphinz-self/waveview)
+
+A waveform viewer for RTL simulation that you and your AI agent look at together.
+
+---
 
 ### VerilogCoder
 
