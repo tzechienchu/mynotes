@@ -1,0 +1,43 @@
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: right
+
+Pi-Extention: {
+    MCP : {
+        Work on Remote
+    }
+    Tool : {
+        Work on Local
+    }
+
+    Propmt-Templates : {
+        Like a Code Snip
+    }
+    Skill : {
+        External to Pi's Work
+    }
+    Extention : {
+        External or Internal to Pi's Work
+    }
+    Package : {
+        Propmts
+        Skills
+        Extentions
+    }
+
+    Package.Propmts --> Propmt-Templates
+    Package.Skills --> Skill
+    Package.Extentions --> Extention
+
+    Extention-Persistance : {
+        details
+        pi_appendEntry
+        pi_sendMessage
+        files
+    }
+    Extention --> Extention-Persistance
+}

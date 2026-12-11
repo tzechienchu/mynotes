@@ -1,0 +1,134 @@
+direction: down
+
+diagram: DMA + Timer DAC With Ping-Pong Update {
+  shape: text
+}
+
+# =====================================================
+# Diagram 1: Hardware / data flow
+# =====================================================
+
+hardware: Block 1 - Hardware and Data Flow {
+  app: Application / Signal Generator {
+    shape: rectangle
+    label: "Application\ngenerates next waveform frame"
+  }
+
+  cpu: CPU / Firmware {
+    shape: rectangle
+    label: "CPU / Firmware\n- fill inactive buffer\n- start DMA\n- handle DMA complete IRQ\n- optional mute/unmute DAC"
+  }
+
+  buf_a: Buffer A {
+    shape: rectangle
+    label: "Frame buffer A"
+  }
+
+  buf_b: Buffer B {
+    shape: rectangle
+    label: "Frame buffer B"
+  }
+
+  timer: Hardware Timer {
+    shape: rectangle
+    label: "Timer TRGO\nsample rate trigger"
+  }
+
+  dma: DMA Controller {
+    shape: rectangle
+    label: "DMA\none-shot or circular\nsource = selected buffer"
+  }
+
+  dac: DAC {
+    shape: rectangle
+    label: "DAC output"
+  }
+
+  out: Analog Output {
+    shape: oval
+    label: "Waveform output\nbrief gap/last-value hold allowed during update"
+  }
+
+  app -> cpu: "new frame data"
+
+  cpu -> buf_a: "fill when A is inactive"
+  cpu -> buf_b: "fill when B is inactive"
+
+  cpu -> dma: "select active buffer\nstart DMA"
+  timer -> dma: "trigger transfers"
+  buf_a -> dma: "samples if A active"
+  buf_b -> dma: "samples if B active"
+
+  dma -> dac: "DAC_DHRx writes"
+  dac -> out: "analog frame"
+
+  dma -> cpu: "transfer complete IRQ"
+  cpu -> out: "optional mute / hold last value during switch"
+}
+
+# =====================================================
+# Diagram 2: Ping-pong state machine
+# =====================================================
+
+state_machine: Block 2 - Gap-Tolerant Ping-Pong State Machine {
+  start: START {
+    shape: oval
+    label: "init DAC / Timer / DMA"
+  }
+
+  fill_a: FILL_A {
+    shape: rectangle
+    label: "generate waveform into buffer A"
+  }
+
+  start_a: START_DMA_A {
+    shape: rectangle
+    label: "point DMA source to buffer A\nstart one-shot DMA"
+  }
+
+  wait_a: WAIT_A_DONE {
+    shape: diamond
+    label: "DMA(A) complete IRQ?"
+  }
+
+  fill_b: FILL_B {
+    shape: rectangle
+    label: "generate waveform into buffer B"
+  }
+
+  start_b: START_DMA_B {
+    shape: rectangle
+    label: "point DMA source to buffer B\nstart one-shot DMA"
+  }
+
+  wait_b: WAIT_B_DONE {
+    shape: diamond
+    label: "DMA(B) complete IRQ?"
+  }
+
+  gap: GAP / HOLD POINT {
+    shape: text
+    label: "DAC holds last value,\nor is muted/mid-scale during switch"
+  }
+
+  isr: DMA IRQ Handler {
+    shape: rectangle
+    label: "clear DMA flag\nset dma_done = true"
+  }
+
+  start -> fill_a
+  fill_a -> start_a
+  start_a -> wait_a
+  wait_a -> fill_b: "yes"
+  wait_a -> wait_a: "no: wait"
+  fill_b -> start_b
+  start_b -> wait_b
+  wait_b -> fill_a: "yes"
+  wait_b -> wait_b: "no: wait"
+
+  start_a -> gap: "optional"
+  start_b -> gap: "optional"
+
+  isr -> wait_a: "sets flag"
+  isr -> wait_b: "sets flag"
+}
