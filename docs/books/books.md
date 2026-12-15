@@ -2,6 +2,14 @@
 
 ## 2026
 
+### AI Agent 開發知識地圖
+
+![](../books/images/2026/IMG_0022.jpg)
+
+2026-065
+
+---
+
 ### One Step Ahead with AI
 
 ![](../books/images/2026/IMG_0018.jpg)

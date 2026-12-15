@@ -1,0 +1,100 @@
+direction: right
+
+# ---------- grouped styles ----------
+classes: {
+  Input: {
+    style: {
+      fill: "#E0E7FF"
+      stroke: "#3730A3"
+      stroke-width: 3
+      border-radius: 12
+      shadow: true
+    }
+  }
+  Output: {
+    style: {
+      fill: "#E0E7FF"
+      stroke: "#a3305c"
+      stroke-width: 3
+      border-radius: 12
+      shadow: true
+    }
+  }
+  Registers: {
+    style: {
+      fill: "#869ff2"
+      stroke: "#38a330"
+      stroke-width: 3
+      border-radius: 12
+      shadow: true
+      font-size: 20
+    }
+  }
+}
+
+XCU :{
+    REGS:{
+        class: Registers
+        define:|md
+          - System(Id, PLL, FIFO)
+          - AFE(Status)
+          - Sync(Time_Stamp, Tick)
+          - IMU(Id,Status)
+          - MIPI(Status)
+          - BRAM(Read/Write Address)
+        |
+    }
+    AFE:{
+        RHD
+        RHS
+        NP2
+    }
+    AFE_IOS:{
+        class: Output
+    }
+    AFE -> AFE_IOS : IO
+    BRAM_AFE
+    BRAM_IMU
+    IMU_Control
+    FIFO
+    MIPI:{
+        class: Output
+    }
+    I2C_Slave:{
+        class: Input
+    }
+    I2C_Master:{
+        class: Output
+    }
+    SPI_Slave:{
+        class: Input
+    }
+    Sync
+
+    AFE -> FIFO : Data
+    BRAM_IMU -> IMU_Control : Control
+    IMU_Control <-> I2C_Master : IMU Access
+    
+    Sync -> FIFO : TimeStamps
+    REGS -> FIFO : XCU Status
+    IMU_Control -> FIFO : Data
+    
+    FIFO -> MIPI
+
+    BRAM_AFE -> AFE 
+    SPI_Slave -> BRAM_AFE : Data
+    SPI_Slave -> BRAM_IMU : Data
+    I2C_Slave <-> REGS
+
+    REGS -> BRAM_AFE : Address
+    REGS -> BRAM_IMU : Address
+    REGS -> AFE
+    REGS -> IMU_Control 
+    REGS -> Sync
+    REGS -> FIFO
+    REGS -> MIPI
+
+}
+
+
+

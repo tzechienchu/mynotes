@@ -1,0 +1,70 @@
+Register:{
+    Config: |md
+      - Size: 32
+      - Address: byte 
+      - I2C: EEPROM Style Access
+      - SPI: Mass Data Read/Write Address Control ?
+    |
+}
+
+
+Global:{
+    Addr:|md
+    - 0x0000
+    - 0x0010
+    |
+    ID
+    Reset
+    FIFO_Status
+    I2C
+    SPI_Mode
+}
+
+Clock:{
+    PLL
+}
+
+Sync:{
+    Time_Stamp
+    Tick
+}
+
+IMU:{
+
+}
+
+RHD:{
+    Addr:|md
+        - 0x1000
+        - 0x2000
+    |
+    BRAM
+}
+
+RHS:{
+    Addr:|md
+        - 0x1000
+        - 0x2000
+    |
+    BRAM
+}
+
+NP2:{
+    Addr:|md
+        - 0x1000
+        - 0x2000
+    |
+    BRAM?
+}
+
+PE:{
+
+}
+
+MIPI:{
+
+}
+
+Test:{
+
+}

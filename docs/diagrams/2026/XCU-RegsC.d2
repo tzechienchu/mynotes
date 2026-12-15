@@ -1,0 +1,14 @@
+direction: right
+
+bus :{
+    def:|md
+        - size:32
+        - address: 32/16
+    |
+}
+
+I2C_Slave <-> bus
+AFE <-> bus
+Sync <-> bus
+I2C_Master <-> bus
+BRAM_AFE <- bus : Address

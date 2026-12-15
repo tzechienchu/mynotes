@@ -276,3 +276,96 @@ void loop() {
   }
 }
 ```
+
+### PICO Core0 Core1 Event Queue
+
+```c
+#include <Arduino.h>
+extern "C" {
+  #include "pico/util/queue.h"
+}
+
+// 1. Define event types and payload structure
+enum EventType : uint8_t {
+  EVENT_BUTTON_PRESS,
+  EVENT_SENSOR_DATA,
+  EVENT_LED_TOGGLE
+};
+
+struct AppEvent {
+  EventType type;
+  uint32_t timestamp;
+  int32_t payload;
+};
+
+// 2. Declare the shared queue and synchronization flag
+#define QUEUE_CAPACITY 16
+queue_t eventQueue;
+volatile bool queueReady = false;
+
+// ==========================================
+// CORE 0: Event Producer
+// ==========================================
+void setup() {
+  Serial.begin(115200);
+  delay(1000); // Give USB Serial time to enumerate
+
+  // Initialize queue on Core 0 before releasing Core 1
+  queue_init(&eventQueue, sizeof(AppEvent), QUEUE_CAPACITY);
+  queueReady = true;
+
+  Serial.println("[Core 0] Queue initialized and running.");
+}
+
+void loop() {
+  static int32_t sampleCount = 0;
+
+  // Create a new event
+  AppEvent ev;
+  ev.type = (sampleCount % 2 == 0) ? EVENT_SENSOR_DATA : EVENT_LED_TOGGLE;
+  ev.timestamp = millis();
+  ev.payload = sampleCount++;
+
+  // Push to queue without blocking Core 0 (important for USB serial stability)
+  if (!queue_try_add(&eventQueue, &ev)) {
+    Serial.println("[Core 0] Warning: Event queue full!");
+  }
+
+  delay(500);
+}
+
+// ==========================================
+// CORE 1: Event Consumer
+// ==========================================
+void setup1() {
+  pinMode(LED_BUILTIN, OUTPUT);
+
+  // Wait until Core 0 finishes queue_init()
+  while (!queueReady) {
+    tight_loop_contents();
+  }
+}
+
+void loop1() {
+  AppEvent incoming;
+
+  // Sleep Core 1 safely via WFE until an event arrives
+  queue_remove_blocking(&eventQueue, &incoming);
+
+  // Handle the event
+  switch (incoming.type) {
+    case EVENT_SENSOR_DATA:
+      // Note: Avoid calling Serial.print() directly from Core 1;
+      // either handle hardware I/O here or send a reply event back to Core 0.
+      break;
+
+    case EVENT_LED_TOGGLE:
+      digitalWrite(LED_BUILTIN, !digitalRead(LED_BUILTIN));
+      break;
+
+    default:
+      break;
+  }
+}
+
+```

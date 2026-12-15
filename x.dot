@@ -1,0 +1,90 @@
+digraph XCU {
+  rankdir = LR;
+  graph [bgcolor="white", pad=0.3];
+
+  node [
+    fontname = "Helvetica",
+    shape = box,
+    style = "rounded,filled,shadow",
+    margin = "0.18,0.12",
+    penwidth = 3,
+    color = "#94A3B8",
+    fillcolor = "#FFFFFF",
+    fontcolor = "#111827"
+  ];
+
+  edge [fontname = "Helvetica", arrowsize = 0.8, color = "#334155"];
+
+  subgraph cluster_XCU {
+    label = "XCU";
+    style = "rounded";
+    color = "#64748B";
+
+    /* classes: Registers */
+    REGS [
+      label = "REGS\l- System(Id, PLL, FIFO)\l- AFE(Status)\l- Sync(Time_Stamp, Tick)\l- IMU(Id,Status)\l- MIPI(Status)\l- BRAM(Read/Write Address)\l",
+      fillcolor = "#869ff2",
+      color = "#38a330",
+      penwidth = 3,
+      fontsize = 20
+    ];
+
+    /* AFE container/block */
+    subgraph cluster_AFE {
+      label = "AFE";
+      style = "rounded";
+      color = "#CBD5E1";
+
+      AFE [label = "AFE"];
+      RHD;
+      RHS;
+      NP2;
+
+      AFE -> RHD [style=invis];
+      AFE -> RHS [style=invis];
+      AFE -> NP2 [style=invis];
+    }
+
+    /* classes: Output */
+    AFE_IOS    [fillcolor="#E0E7FF", color="#a3305c", penwidth=3];
+    MIPI       [fillcolor="#E0E7FF", color="#a3305c", penwidth=3];
+    I2C_Master [fillcolor="#E0E7FF", color="#a3305c", penwidth=3];
+
+    /* classes: Input */
+    I2C_Slave [fillcolor="#E0E7FF", color="#3730A3", penwidth=3];
+    SPI_Slave [fillcolor="#E0E7FF", color="#3730A3", penwidth=3];
+
+    /* no class */
+    BRAM_AFE;
+    BRAM_IMU;
+    IMU_Control;
+    FIFO;
+    Sync;
+  }
+
+  AFE -> AFE_IOS [label="IO"];
+
+  BRAM_IMU -> IMU_Control [label="Control"];
+  IMU_Control -> I2C_Master [dir=both, label="IMU Access"];
+
+  AFE -> FIFO [label="Data"];
+  Sync -> FIFO [label="TimeStamps"];
+  REGS -> FIFO [label="XCU Status"];
+  IMU_Control -> FIFO [label="Data"];
+
+  FIFO -> MIPI;
+
+  BRAM_AFE -> AFE;
+  SPI_Slave -> BRAM_AFE [label="Data"];
+  SPI_Slave -> BRAM_IMU [label="Data"];
+
+  I2C_Slave -> REGS [dir=both];
+
+  REGS -> BRAM_AFE [label="Address"];
+  REGS -> BRAM_IMU [label="Address"];
+  REGS -> AFE;
+  REGS -> IMU_Control;
+  REGS -> Sync;
+  REGS -> FIFO;
+  REGS -> MIPI;
+}
