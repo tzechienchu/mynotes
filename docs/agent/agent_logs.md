@@ -2,6 +2,27 @@
 
 ## Agent and Harness
 
+### Stanford CS329Z Engineering AI Agents
+
+🎬[Stanford CS329Z Engineering AI Agents](https://www.youtube.com/playlist?list=PLPRcF5HR02_U)
+
+Learn how to build AI agents from Stanford. CS329Z: Engineering AI Agents is a Stanford graduate course on engineering agentic systems, from simple LLM pipelines to compound AI systems to autonomous agents. Taught by Stanford professor Diyi Yang and PhD students Michael Ryan (DSPy) and John Yang (SWE-bench, SWE-agent), the course covers how to decompose problems, choose components, collect and curate data, build evaluations, and reason about the design tradeoffs of real-world agents.
+
+Topics include:
+- What AI agents are and how they differ from workflows
+- LLM internals for builders and context engineering
+- Retrieval-augmented generation (RAG) and agentic RAG
+- Tool use, function calling, and the Model Context Protocol (MCP)
+- Agent frameworks: DSPy and LangGraph
+- Agent design patterns: ReAct, CodeAct, Reflexion
+- Agent memory and multi-agent systems
+- Prompt optimization and fine-tuning (GEPA, GRPO)
+- Training data for agents: trajectories, environments, and data quality
+- Agent evaluation, benchmarks, and LLM-as-a-judge
+- Agent safety, coding agents, and proactive agents
+
+---
+
 ### Agent Memory
 
 🌐[The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory)

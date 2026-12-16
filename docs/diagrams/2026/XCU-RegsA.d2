@@ -42,19 +42,30 @@ XCU :{
           - IMU(Id,Status)
           - MIPI(Status)
           - BRAM(Read/Write Address)
+
+          If use I2C access reg,
+
+          PE need to implement Shadow Register
         |
     }
     AFE:{
         RHD
         RHS
         NP2
+        AFE_Control -> RHD
+        AFE_Control -> RHS
+        AFE_Control -> NP2
+        BRAM_AFE -> AFE_Control 
     }
-    AFE_IOS:{
+    AFE_HDMI:{
         class: Output
     }
-    AFE -> AFE_IOS : IO
-    BRAM_AFE
-    BRAM_IMU
+    AFE_NP:{
+        class: Output
+    }
+    AFE -> AFE_HDMI : IO
+    AFE -> AFE_NP : IO
+
     IMU_Control
     FIFO
     MIPI:{
@@ -63,36 +74,49 @@ XCU :{
     I2C_Slave:{
         class: Input
     }
-    I2C_Master:{
-        class: Output
-    }
     SPI_Slave:{
         class: Input
     }
-    Sync
+    IMU_Control :{
+      I2C_Master
+      IMU_BNO086
+      BRAM_IMU
+      I2C_Master -> IMU_BNO086
+      BRAM_IMU -> I2C_Master
+    }
+    System: {
+      fn: |md
+      - PLL
+      - Reset
+      - Id
+      |
+    }
 
-    AFE -> FIFO : Data
-    BRAM_IMU -> IMU_Control : Control
-    IMU_Control <-> I2C_Master : IMU Access
+    Sync
     
+    AFE -> FIFO : Data
     Sync -> FIFO : TimeStamps
-    REGS -> FIFO : XCU Status
     IMU_Control -> FIFO : Data
     
-    FIFO -> MIPI
+    SPI_MUX <-> IMU_Control.BRAM_IMU : Data
+    SPI_MUX <-> AFE.BRAM_AFE : Data
+    SPI_Slave <-> SPI_MUX : Data
 
-    BRAM_AFE -> AFE 
-    SPI_Slave -> BRAM_AFE : Data
-    SPI_Slave -> BRAM_IMU : Data
     I2C_Slave <-> REGS
 
-    REGS -> BRAM_AFE : Address
-    REGS -> BRAM_IMU : Address
-    REGS -> AFE
-    REGS -> IMU_Control 
+    REGS -> SPI_MUX : Control
+    REGS -> AFE.AFE_Control : Control
+    REGS -> IMU_Control : Control
     REGS -> Sync
-    REGS -> FIFO
+    REGS -> FIFO: Control
     REGS -> MIPI
+    REGS -> FIFO : XCU Status
+    REGS -> AFE.BRAM_AFE : Address
+    REGS -> IMU_Control.BRAM_IMU : Address
+    REGS -> System
+
+    REGS -> Packetizer
+    FIFO -> Packetizer -> MIPI
 
 }
 
