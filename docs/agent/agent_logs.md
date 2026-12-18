@@ -2,6 +2,15 @@
 
 ## Agent and Harness
 
+### Sysematic A compound-engineering loop for your AI.
+
+🌐[Sysematic](https://fro.bot/systematic/)
+
+Brainstorm. Plan. Work. Review.
+A compound-engineering loop for your AI.
+
+---
+
 ### Stanford CS329Z Engineering AI Agents
 
 🎬[Stanford CS329Z Engineering AI Agents](https://www.youtube.com/playlist?list=PLPRcF5HR02_U)
@@ -315,6 +324,14 @@ Measuring frontier coding agents on original, long-horizon engineering tasks
 ---
 
 ## Agent and Harness for HDL
+
+### MCP for GTKwave
+
+[Wave-MCP](https://github.com/Tencent/wave-mcp)
+
+wave-mcp 是腾讯蓬莱实验室验证团队开源的一款 RTL 波形调试 MCP Server，为 LLM 提供波形调试工具集： 读 FST 波形 + RTL 网表，提供层次探索、信号查询、驱动分析、值/X 态追踪、波形对比与浏览器波形查看器等 37 个 MCP 工具。 Apache-2.0 开源，无需任何商用 License，支持任意并发。
+
+---
 
 ### MCP for EDA
 

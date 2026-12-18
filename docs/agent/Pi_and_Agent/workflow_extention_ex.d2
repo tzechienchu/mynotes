@@ -1,0 +1,107 @@
+direction: down
+
+title: {
+  label: "Pi Coding Agent: Context-Isolated Workflow Extension"
+  near: top-center
+  shape: text
+  style.font-size: 22
+  style.bold: true
+}
+
+# 1. User Commands & Lifecycle Hooks
+lifecycle: "Extension Entry & Hooks" {
+  style.fill: "#f8fafc"
+  style.stroke: "#94a3b8"
+
+  cmd_start: "/workflow [spec]" {
+    shape: oval
+    style.fill: "#dbeafe"
+  }
+  cmd_ctrl: "/workflow:status\n/workflow:cancel" {
+    shape: oval
+    style.fill: "#f1f5f9"
+  }
+  hook_session: "session_start / shutdown\n(Restores state from branch)" {
+    shape: hexagon
+    style.fill: "#fef3c7"
+  }
+  hook_prompt: "before_agent_start\n(Injects stage & context rules)" {
+    shape: hexagon
+    style.fill: "#fef3c7"
+  }
+  hook_tool: "tool_result (bash)\n(Auto-notifies test exitCode)" {
+    shape: hexagon
+    style.fill: "#fef3c7"
+  }
+}
+
+# 2. Persistent State Object
+state_store: "Workflow State (Persisted via pi.appendEntry)" {
+  shape: sql_table
+  style.fill: "#f3e8ff"
+  active: "boolean"
+  stage: "write | test | review | fix | verify | done"
+  iteration: "number (max: 10)"
+  testsPassed: "boolean (exitCode === 0)"
+  reviewIssues: "string[]"
+  contextCompacted: "boolean"
+}
+
+# 3. Core Automated State Machine
+fsm: "Automated Iteration State Machine (Driven by LLM Tool Calls)" {
+  style.fill: "#ffffff"
+  style.stroke: "#3b82f6"
+
+  write: "Stage 1: WRITE\n(Full Context)\nImplement feature & tests" {
+    style.fill: "#dcfce7"
+  }
+
+  test: "Stage 2: TEST\nRun test suite via bash\n& call workflow_test_result" {
+    style.fill: "#e0f2fe"
+  }
+
+  compact: "ctx.compact()\nWipe chat history;\nkeep only spec & file list" {
+    shape: parallelogram
+    style.fill: "#ffedd5"
+    style.stroke: "#f97316"
+  }
+
+  review: "Stage 3: REVIEW\n(CLEAN Context)\nAudit files & call workflow_review_result" {
+    style.fill: "#fef9c3"
+  }
+
+  fix: "Stage 4: FIX\n(Full Context)\nResolve test or review issues" {
+    style.fill: "#fee2e2"
+  }
+
+  verify: "Stage 5: VERIFY\nFinal test run &\ncall workflow_complete" {
+    style.fill: "#dcfce7"
+  }
+
+  done: "DONE\n(active = false)" {
+    shape: oval
+    style.fill: "#cbd5e1"
+  }
+
+  # State Transitions
+  write -> test: "workflow_next"
+  
+  test -> compact: "workflow_next\n[testsPassed == true]"
+  test -> fix: "workflow_next\n[testsPassed == false]"
+  
+  compact -> review: "onComplete / onError\n(contextCompacted = true)"
+  
+  review -> verify: "workflow_next\n[reviewIssues.length == 0]"
+  review -> fix: "workflow_next\n[reviewIssues.length > 0]"
+  
+  fix -> test: "workflow_next\n(Re-test fixes)"
+  
+  verify -> done: "workflow_complete\n(or workflow_next)"
+}
+
+# Cross-container Connections
+lifecycle.cmd_start -> state_store: "Initializes"
+lifecycle.cmd_start -> fsm.write: "Triggers followUp prompt"
+lifecycle.hook_session <-> state_store: "Reads / Writes"
+lifecycle.hook_prompt -> state_store: "Reads stage"
+fsm <-> state_store: "Mutates & checks maxIterations"

@@ -1,72 +1,149 @@
 direction: right
 
-Register:{
-    Config: |md
-      - Size: 32
-      - Address: byte 
-      - I2C: EEPROM Style Access
-      - SPI: Mass Data Read/Write Address Control ?
-    |
+# ---------- grouped styles ----------
+classes: {
+  Input: {
+    style: {
+      fill: "#E0E7FF"
+      stroke: "#3730A3"
+      stroke-width: 3
+      border-radius: 12
+      shadow: true
+    }
+  }
+  Output: {
+    style: {
+      fill: "#E0E7FF"
+      stroke: "#a3305c"
+      stroke-width: 3
+      border-radius: 12
+      shadow: true
+    }
+  }
+  Registers: {
+    style: {
+      fill: "#869ff2"
+      stroke: "#38a330"
+      stroke-width: 3
+      border-radius: 12
+      shadow: true
+      font-size: 20
+    }
+  }
+}
+
+XCU :{
+    REGS:{
+        class: Registers
+        define:|md
+          - System(Id, PLL, FIFO)
+          - AFE(Status)
+          - Sync(Time_Stamp, Tick)
+          - IMU(Id,Status)
+          - MIPI(Status)
+          - BRAM(Read/Write Address)
+
+          If use I2C access reg,
+
+          PE need to implement Shadow Register
+        |
+    }
+    AFE:{
+        RHD
+        RHS
+        NP2
+        I2C_Master
+        AFE_ControlA -> RHD
+        AFE_ControlA -> RHS
+
+        AFE_ControlB -> NP2
+        AFE_ControlB -> I2C_Master
+        BRAM_AFEA -> AFE_ControlA
+        BRAM_AFEB -> AFE_ControlB 
+    }
+    AFE_HDMI:{
+        class: Output
+    }
+    AFE_NP:{
+        class: Output
+    }
+    AFE -> AFE_HDMI : IO
+    AFE.NP2 -> AFE_NP : IO
+    AFE.I2C_Master -> AFE_NP : IO
+
+    IMU_Control
+    FIFO
+    MIPI:{
+        class: Output
+    }
+    I2C_Slave:{
+        class: Input
+    }
+    SPI_Slave:{
+        class: Input
+    }
+    IMU_Control :{
+      I2C_Master
+      IMU_BNO086
+      BRAM_IMU
+      I2C_Master -> IMU_BNO086
+      BRAM_IMU -> I2C_Master
+    }
+    System: {
+      fn: |md
+      - PLL
+      - Reset
+      - Id
+      |
+    }
+
+    Sync
+    
+    AFE -> FIFO : Data
+    Sync -> FIFO : TimeStamps
+    IMU_Control -> FIFO : Data
+    
+    SPI_MUX <-> IMU_Control.BRAM_IMU : Data
+    SPI_MUX <-> AFE.BRAM_AFEA : Data
+    SPI_MUX <-> AFE.BRAM_AFEB : Data
+    SPI_Slave <-> SPI_MUX : Data
+
+    I2C_Slave <-> REGS
+
+    REGS -> SPI_MUX : Control
+    REGS -> AFE.AFE_ControlA : Control
+    REGS -> AFE.AFE_ControlB : Control
+    REGS -> IMU_Control : Control
+    REGS -> Sync
+    REGS -> FIFO: Control
+    REGS -> MIPI
+    REGS -> FIFO : XCU Status
+    REGS -> AFE.BRAM_AFEA : Address
+    REGS -> AFE.BRAM_AFEB : Address
+    REGS -> IMU_Control.BRAM_IMU : Address
+    REGS -> System
+     
+    REGS -> Packetizer
+    FIFO -> Packetizer -> MIPI
+
+    data_format:{
+        fm:|md 
+        - flag : 1
+        - Preamble : 1
+        - Sequence : 2
+        - TimeStamp: 4
+        - DataPayload : Every 30KHz
+        |
+    }
+
+    packet_format:{
+        fm:|md
+        - tag : 2
+        - data : 126 (via data_format)
+        |
+    }
+
 }
 
 
-Global:{
-    Addr:|md
-    - 0x0000
-    - 0x0010
-    |
-    ID
-    Reset
-    FIFO_Status
-    I2C
-    SPI_Mode
-}
 
-Clock:{
-    PLL
-}
-
-Sync:{
-    Time_Stamp
-    Tick
-}
-
-IMU:{
-
-}
-
-RHD:{
-    Addr:|md
-        - 0x1000
-        - 0x2000
-    |
-    BRAM
-}
-
-RHS:{
-    Addr:|md
-        - 0x1000
-        - 0x2000
-    |
-    BRAM
-}
-
-NP2:{
-    Addr:|md
-        - 0x1000
-        - 0x2000
-    |
-    BRAM?
-}
-
-PE:{
-
-}
-
-MIPI:{
-
-}
-
-Test:{
-
-}
