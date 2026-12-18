@@ -1,0 +1,18 @@
+title: Pi5 As Hardware Agent
+
+direction: down
+
+Host
+
+Pi5: {
+    Python
+    MCP_Server
+}
+
+Host <-> Pi5.MCP_Server 
+
+Pi5.Python <-> JTAG
+Pi5.Python <-> FT2232
+Pi5.Python <-> Pico
+Pi5.Python <-> ICE40
+Pi5.Python <-> Digilent_AD2

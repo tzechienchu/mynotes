@@ -1,0 +1,124 @@
+direction: right
+
+# ---------- grouped styles ----------
+classes: {
+  Input: {
+    style: {
+      fill: "#E0E7FF"
+      stroke: "#3730A3"
+      stroke-width: 3
+      border-radius: 12
+      shadow: true
+    }
+  }
+  Output: {
+    style: {
+      fill: "#E0E7FF"
+      stroke: "#a3305c"
+      stroke-width: 3
+      border-radius: 12
+      shadow: true
+    }
+  }
+  Registers: {
+    style: {
+      fill: "#869ff2"
+      stroke: "#38a330"
+      stroke-width: 3
+      border-radius: 12
+      shadow: true
+      font-size: 20
+    }
+  }
+}
+
+XCU :{
+    REGS:{
+        class: Registers
+        define:|md
+          - System(Id, PLL, FIFO)
+          - AFE(Status)
+          - Sync(Time_Stamp, Tick)
+          - IMU(Id,Status)
+          - MIPI(Status)
+          - BRAM(Read/Write Address)
+
+          If use I2C access reg,
+
+          PE need to implement Shadow Register
+        |
+    }
+    AFE:{
+        RHD
+        RHS
+        NP2
+        AFE_Control -> RHD
+        AFE_Control -> RHS
+        AFE_Control -> NP2
+        BRAM_AFE -> AFE_Control 
+    }
+    AFE_HDMI:{
+        class: Output
+    }
+    AFE_NP:{
+        class: Output
+    }
+    AFE -> AFE_HDMI : IO
+    AFE -> AFE_NP : IO
+
+    IMU_Control
+    FIFO
+    MIPI:{
+        class: Output
+    }
+    I2C_Slave:{
+        class: Input
+    }
+    SPI_Slave:{
+        class: Input
+    }
+    IMU_Control :{
+      I2C_Master
+      IMU_BNO086
+      BRAM_IMU
+      I2C_Master -> IMU_BNO086
+      BRAM_IMU -> I2C_Master
+    }
+    System: {
+      fn: |md
+      - PLL
+      - Reset
+      - Id
+      |
+    }
+
+    Sync
+    
+    AFE -> FIFO : Data
+    Sync -> FIFO : TimeStamps
+    IMU_Control -> FIFO : Data
+    
+    SPI_MUX <-> IMU_Control.BRAM_IMU : Data
+    SPI_MUX <-> AFE.BRAM_AFE : Data
+    SPI_Slave <-> SPI_MUX : Data
+
+    I2C_Slave <-> REGS
+
+    REGS -> SPI_MUX : Control
+    REGS -> AFE.AFE_Control : Control
+    REGS -> IMU_Control : Control
+    REGS -> Sync
+    REGS -> FIFO: Control
+    REGS -> MIPI
+    REGS -> FIFO : XCU Status
+    REGS -> AFE.BRAM_AFE : Address
+    REGS -> IMU_Control.BRAM_IMU : Address
+    REGS -> System
+
+    REGS -> Packetizer
+    FIFO -> Packetizer -> MIPI
+
+}
+
+
+

@@ -1,0 +1,130 @@
+direction: right
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+    data: {elk-nodeNode: 5}
+  }
+}
+
+System: {
+  build :{
+    desc: |md
+      - Python Litex
+      - OSS Cad
+    |
+  }
+  board :{
+    desc: |md
+      - ICE40
+      - 3.3V
+      - FT2232 Download
+      - 32 IO Port
+    |
+  }
+}
+
+uart_bone: {
+    grid-columns: 1
+    grid-gap: 4
+    ex: |md 
+        - baud: 115200
+    |
+    reg_rx
+    reg_tx
+    bus: wb_master
+}
+
+gpio1: {
+    grid-rows: 1
+    grid-gap: 4
+    port
+    reg_in
+    bus: wb_slave
+}
+
+gpio2:  {
+    grid-rows: 1
+    grid-gap: 4
+    port
+    reg_out
+    bus: wb_slave
+}
+
+comp1: {
+    grid-rows: 1
+    grid-gap: 4
+    reg_inA
+    reg_inB
+    reg_outC
+    compute : {
+      fn: |md
+        outC = inA + inB
+      |
+    }
+    bus: wb_slave  
+}
+
+source: {
+  grid-rows: 1
+  grid-gap: 4
+  source: "sin_wave_10Khz"
+  stream_out
+}
+
+fir: {
+  grid-rows: 1
+  grid-gap: 4
+  fir: "8-Stage FIR 5KHze"
+  stream_in
+  stream_out
+}
+
+dac: {
+  grid-rows: 1
+  grid-gap: 4
+  state:{
+    desc: |md
+      - idle : after received data, jump to shift state
+      - shift : send data over spi
+    |
+  }
+  data: {
+    desc: |md
+      - speed: 25Mhz
+      - data: 16bits
+    |
+  }
+  port: {
+    desc: |md
+      - MOSI
+      - MISO
+      - SCLK
+      - CS
+    |
+  }
+  stream_in
+  bus: wb_slave  
+}
+source.stream_out --> fir.stream_in
+fir.stream_out --> dac.stream_in
+
+litescope: {
+  monitor
+  depth: 512
+}
+litescope.monitor <-- fir.stream_out
+litescope.monitor <-- source.stream_out
+
+wb_bus: {
+    master
+    slave1
+    slave2
+    slave3
+}
+
+wb_bus.master --> uart_bone
+wb_bus.slave1 <-- gpio1
+wb_bus.slave2 <-- gpio2
+wb_bus.slave3 <-- comp1
+wb_bus.slave4 <-- dac

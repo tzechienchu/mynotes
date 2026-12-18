@@ -1,0 +1,47 @@
+direction: down
+
+spec: "/hw-flow [spec.md]" {
+  shape: oval
+  style.fill: "#dbeafe"
+}
+
+s1: "1. IMPLEMENT\n(Full Context)\nWrite RTL/FW + Testbench" {
+  style.fill: "#dcfce7"
+}
+
+s2: "2. LINT & SIM\nAuto-intercepts bash\nverilator / pytest / cargo" {
+  style.fill: "#e0f2fe"
+}
+
+s3: "3. BUILD & TIMING\nChecks exitCode == 0\n+ Regex timing/warning check" {
+  style.fill: "#e0f2fe"
+}
+
+compact: "ctx.compact()\nStrip chat history;\nretain spec & file list" {
+  shape: parallelogram
+  style.fill: "#ffedd5"
+}
+
+s4: "4. CLEAN AUDIT\n(Isolated Context)\nCheck CDC, latches, edge cases" {
+  style.fill: "#fef9c3"
+}
+
+fix: "FIX STAGE\n(Full Context)\nInjects exact compiler/audit log" {
+  style.fill: "#fee2e2"
+}
+
+done: "DONE\nReady to flash/deploy" {
+  shape: oval
+  style.fill: "#cbd5e1"
+}
+
+spec -> s1
+s1 -> s2: "flow_next"
+s2 -> s3: "Auto-advance\n[exitCode == 0]"
+s2 -> fix: "Auto-route\n[exitCode != 0]"
+s3 -> compact: "Auto-advance\n[Timing & Build OK]"
+s3 -> fix: "Auto-route\n[Timing Fail / Warning]"
+compact -> s4: "onComplete"
+s4 -> done: "audit_pass\n[0 issues]"
+s4 -> fix: "audit_fail\n[issues > 0]"
+fix -> s2: "flow_next\n(Re-verify from Gate 1)"

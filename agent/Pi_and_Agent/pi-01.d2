@@ -1,0 +1,17 @@
+title: Pi Context
+
+direction: right
+
+Static_Context -> Pi : St
+Accumulated_Context -> Pi : At
+Conditional_Context -> Pi : Ct
+
+Pi -> Bash : Action
+Bash -> Accumulated_Context : Log
+
+LLM+: {
+    LLM
+}
+
+Pi -> LLM+ : Context
+LLM+ -> Pi : Response
