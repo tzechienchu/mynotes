@@ -1,0 +1,28 @@
+direction: down
+
+Files_DB
+
+Context :{
+    Static :{
+        System_Prompt
+        Persistent_Fact
+    }
+    On_Demand :{
+        Tool_define
+        Retrived_documents
+    }
+    History :{
+        Conversation
+        Tool_results
+    }
+}
+
+Context.Static <- Files_DB
+Context.On_Demand <- Files_DB
+
+LLM_Response <-> LLM_Harness
+Human_Response -> LLM_Harness
+
+LLM_Harness -> Context.History : Manage_Compact
+
+LLM_Harness -> Files_DB : Control
