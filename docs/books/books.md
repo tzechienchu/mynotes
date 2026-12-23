@@ -2,6 +2,16 @@
 
 ## 2026
 
+### AI Harness Engineering (2026)
+
+![](../books/images/2026/IMG_0054.jpg)
+
+2026-066
+
+This field change rapidly.
+
+---
+
 ### AI Agent 開發知識地圖
 
 ![](../books/images/2026/IMG_0022.jpg)
