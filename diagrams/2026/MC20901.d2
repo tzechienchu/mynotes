@@ -1,0 +1,190 @@
+direction: right
+
+title: {
+  label: "MIPI CSI-2 Interface: J5 Source → MC20901 → Opal Kelly Brain-1 (PORTA, Bank 13 @ 2.5V)"
+  near: top-center
+  shape: text
+  style: {
+    font-size: 20
+    bold: true
+  }
+}
+
+J5: "MIPI Source Connector (J5)" {
+  style: {
+    fill: "#f0f4f8"
+    stroke: "#334e68"
+    stroke-width: 2
+  }
+
+  mipi: "MIPI D-PHY (1.2V)" {
+    clk: "Pins 20/22: MIPI_DPHY0_CLKP/N"
+    d0: "Pins 26/28: MIPI_DPHY0_DP0/N0"
+    d1: "Pins 14/16: MIPI_DPHY0_DP1/N1"
+    d2: "Pins 32/34: MIPI_DPHY0_DP2/N2"
+    d3: "Pins 8/10: MIPI_DPHY0_DP3/N3"
+  }
+
+  ctrl: "Camera Control & Sync (1.8V)" {
+    scl: "Pin 1: CMOS_IIC_SCL"
+    sda: "Pin 3: CMOS_IIC_SDA"
+    xclr: "Pin 15: CMOS_XCLR"
+    xmaster: "Pin 13: CMOS_XMASTER"
+    xhs: "Pin 7: CMOS_XHS"
+    xvs: "Pin 9: CMOS_XVS"
+  }
+
+  pwr: "Source Power (Isolated)" {
+    rails: "Pins 27,29 (3.3V) / Pins 38,40 (5V)"
+  }
+}
+
+Bridge: "Custom SYZYGY Pod (Intermediate Stage)" {
+  style: {
+    fill: "#fffbea"
+    stroke: "#b7791f"
+    stroke-width: 2
+  }
+
+  MC20901: "Meticom MC20901 Bridge (VDDIO = 2.5V)" {
+    in: "D-PHY Inputs" {
+      e: "DPHY-E_P/N"
+      a: "DPHY-A_P/N"
+      b: "DPHY-B_P/N"
+      c: "DPHY-C_P/N"
+      d: "DPHY-D_P/N"
+    }
+    hs: "HS Outputs (LVDS)" {
+      e: "HS_E_P/N"
+      a: "HS_A_P/N"
+      b: "HS_B_P/N"
+      c: "HS_C_P/N"
+      d: "HS_D_P/N"
+    }
+    lp: "LP Outputs (2.5V CMOS)" {
+      e: "LP_E_P/N"
+      a: "LP_A_P/N"
+      b: "LP_B_P/N"
+      c: "LP_C_P/N"
+      d: "LP_D_P/N"
+    }
+
+    in.e -> hs.e
+    in.e -> lp.e
+    in.a -> hs.a
+    in.a -> lp.a
+    in.b -> hs.b
+    in.b -> lp.b
+    in.c -> hs.c
+    in.c -> lp.c
+    in.d -> hs.d
+    in.d -> lp.d
+  }
+
+  Shifters: "Level Shifters (1.8V <-> 2.5V)" {
+    i2c: "Bidirectional Open-Drain (I2C)" {
+      scl: "SCL Translator"
+      sda: "SDA Translator"
+    }
+    gpio: "Unidirectional Buffers (Control)" {
+      xclr: "XCLR (2.5V -> 1.8V)"
+      xmaster: "XMASTER (2.5V -> 1.8V)"
+      xhs: "XHS (1.8V <-> 2.5V)"
+      xvs: "XVS (1.8V <-> 2.5V)"
+    }
+  }
+
+  DNA: "SYZYGY SmartVIO DNA" {
+    mcu: "ATtiny44A DNA MCU (3.3V I2C)\nNegotiates +VIO1 = 2.5V"
+  }
+}
+
+Brain1: "Opal Kelly Brain-1 (PORTA / Bank 13 @ 2.5V)" {
+  style: {
+    fill: "#e6fffa"
+    stroke: "#234e52"
+    stroke-width: 2
+  }
+
+  hs_pins: "LVDS_25 (DIFF_TERM=TRUE)" {
+    clk: "Pins 33/35: P2C_CLKp/n (Y18/Y19 MRCC)"
+    d0: "Pins 5/7: S0_D0P / S2_D0N (AB13/AB14)"
+    d1: "Pins 6/8: S1_D1P / S3_D1N (AA14/AA15)"
+    d2: "Pins 9/11: S4_D2P / S6_D2N (AB16/AB17)"
+    d3: "Pins 10/12: S5_D3P / S7_D3N (AB18/AB19)"
+  }
+
+  lp_pins: "LP Inputs (LVCMOS25)" {
+    clk: "Pins 21/23: S16 / S18 (Required)"
+    d0: "Pins 22/24: S17 / S19 (Required)"
+    d1: "Pins 25/27: S20 / S22 (Optional)"
+    d2: "Pins 26/28: S21 / S23 (Optional)"
+    d3: "Pins 29/31: S24 / S26 (Optional)"
+  }
+
+  ctrl_pins: "Control & I2C (LVCMOS25)" {
+    scl: "Pin 32: S27 (I2C SCL)"
+    sda: "Pin 30: S25 (I2C SDA)"
+    xclr: "Pin 13: S8_D4P (Reset)"
+    xmaster: "Pin 15: S10_D4N (Mode)"
+    xhs: "Pin 14: S9_D5P (HSync)"
+    xvs: "Pin 16: S11_D5N (VSync)"
+  }
+
+  sys_pins: "SmartVIO & Power Rails" {
+    dna: "Pins 1/3/4: SCL / SDA / R_GA (3.3V)"
+    pwr: "Pin 2 (+5VDD) | Pin 39 (+VIO1 2.5V) | Pin 40 (+3.3VDD)"
+  }
+}
+
+# J5 to Bridge Connections
+J5.mipi.clk -> Bridge.MC20901.in.e
+J5.mipi.d0 -> Bridge.MC20901.in.a
+J5.mipi.d1 -> Bridge.MC20901.in.b
+J5.mipi.d2 -> Bridge.MC20901.in.c
+J5.mipi.d3 -> Bridge.MC20901.in.d
+
+J5.ctrl.scl <-> Bridge.Shifters.i2c.scl
+J5.ctrl.sda <-> Bridge.Shifters.i2c.sda
+J5.ctrl.xclr <- Bridge.Shifters.gpio.xclr
+J5.ctrl.xmaster <- Bridge.Shifters.gpio.xmaster
+J5.ctrl.xhs <-> Bridge.Shifters.gpio.xhs
+J5.ctrl.xvs <-> Bridge.Shifters.gpio.xvs
+
+# Bridge to Brain-1 HS Connections
+Bridge.MC20901.hs.e -> Brain1.hs_pins.clk: "LVDS_25"
+Bridge.MC20901.hs.a -> Brain1.hs_pins.d0: "LVDS_25"
+Bridge.MC20901.hs.b -> Brain1.hs_pins.d1: "LVDS_25"
+Bridge.MC20901.hs.c -> Brain1.hs_pins.d2: "LVDS_25"
+Bridge.MC20901.hs.d -> Brain1.hs_pins.d3: "LVDS_25"
+
+# Bridge to Brain-1 LP Connections
+Bridge.MC20901.lp.e -> Brain1.lp_pins.clk: "LVCMOS25"
+Bridge.MC20901.lp.a -> Brain1.lp_pins.d0: "LVCMOS25"
+Bridge.MC20901.lp.b -> Brain1.lp_pins.d1: "LVCMOS25"
+Bridge.MC20901.lp.c -> Brain1.lp_pins.d2: "LVCMOS25"
+Bridge.MC20901.lp.d -> Brain1.lp_pins.d3: "LVCMOS25"
+
+# Bridge to Brain-1 Control & SmartVIO Connections
+Bridge.Shifters.i2c.scl <-> Brain1.ctrl_pins.scl: "2.5V"
+Bridge.Shifters.i2c.sda <-> Brain1.ctrl_pins.sda: "2.5V"
+Bridge.Shifters.gpio.xclr <- Brain1.ctrl_pins.xclr: "2.5V"
+Bridge.Shifters.gpio.xmaster <- Brain1.ctrl_pins.xmaster: "2.5V"
+Bridge.Shifters.gpio.xhs <-> Brain1.ctrl_pins.xhs: "2.5V"
+Bridge.Shifters.gpio.xvs <-> Brain1.ctrl_pins.xvs: "2.5V"
+
+Bridge.DNA.mcu <-> Brain1.sys_pins.dna: "SmartVIO Config"
+Brain1.sys_pins.pwr -> Bridge.MC20901: "+VIO1 (2.5V)" {
+  style: {
+    stroke: "#d69e2e"
+    stroke-dash: 4
+  }
+}
+
+# Ground Reference Note
+J5.pwr -- Brain1.sys_pins.pwr: "Common GND Only (Isolate +5V/+3.3V)" {
+  style: {
+    stroke: "#e53e3e"
+    stroke-dash: 5
+  }
+}

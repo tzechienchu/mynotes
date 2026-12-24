@@ -1,0 +1,80 @@
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: right
+
+*.style.font-size: 22
+*.*.style.font-size: 22
+
+title: |md
+  # PICO Board
+| {near: top-center}
+
+PICO: {
+    Core0
+    Core1
+
+    USB-UART
+    #UART0 : {Tx, Rx}
+    #UART1 : {Tx, Rx}
+    I2C0 : {
+        SDA
+        SCL
+    }
+    #I2C1 : {SDA, SCL} 
+    #SPI0 : {MI, MO, SCK, SCn}
+    #SPI1 : {MI, MO, SCK, SCn}
+    GPIO0 -- I2C0.SDA
+    GPIO1 -- I2C0.SCL
+    GPIO2 
+    #GPIO : {P0 to P28}
+    # PWM :{
+    #     Ch0: {A,B}
+    #     Ch1: {A,B}
+    #     Ch2: {A,B}
+    #     Ch3: {A,B}
+    #     Ch4: {A,B}
+    #     Ch5: {A,B}
+    #     Ch6: {A,B}
+    #     Ch7: {A,B}
+    # }
+    # AD :{
+    #     ADC0
+    #     ADC1
+    #     ADC2
+    #     VRef
+    # }
+}
+
+Core0: {
+    fn:|md
+    - make a flash led on GPIO0 at 0.5hz
+    - USB-UART send "Flash"
+    - Write 24LC64 Read/Write Driver
+|
+}
+Core0 -- PICO.Core0
+
+LED -- PICO.GPIO2
+24LC64 : {
+    SDA
+    SCL
+    ADDRESS=7
+}
+24LC64.SDA -- PICO.GPIO0
+24LC64.SCL -- PICO.GPIO1
+
+Notes : {
+Circuit :{
+  note:|md
+  - I2C Pull up
+|}
+
+Agent: {
+  job:|md
+  - Generate Code use Arduino-Pico
+|}
+}

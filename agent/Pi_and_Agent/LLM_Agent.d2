@@ -1,0 +1,50 @@
+direction: right
+
+vars: {
+  d2-config: {
+    layout-engine: elk
+    data: {elk-nodeNode: 5}
+  }
+}
+
+All: {
+    Action-Respons-Loop: {
+        Output: {
+            Bash (Guarded)
+        }
+        Context: {
+            LLM :{
+                width: 200
+            }
+            Memory
+            Prompt
+        }
+        Input:{
+            Log
+            Screen
+        }
+        Input  --> Context
+        Output <-- Context
+        Human  --> Context.Prompt
+    }
+}
+
+Issue: {
+    md: |md
+        How to Touch the Real World?
+    |
+}
+
+All.Action-Respons-Loop.Context.LLM <--> Inkling2_Small
+ 
+# Note:{
+#     md: |md
+#         Action is define as
+
+#         Model Act on the World. (Output)
+
+#         World respond Back. (Input)
+# 
+#     |
+# }
+
