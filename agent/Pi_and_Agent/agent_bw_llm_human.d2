@@ -1,0 +1,64 @@
+direction: right
+
+llm :{
+  style.border-radius: 8 
+  style.font-size: 64  
+  width: 300
+  height: 300
+}
+human :{
+  style.border-radius: 8 
+  style.font-size: 64  
+  width: 300
+  height: 300
+}
+llm <-> agent.reason_action_loop : reason plane
+llm <-> agent.memory_loop : reason
+agent.reason_action_loop <-> human : request critic
+agent.reason_action_loop <-> work : action result
+agent.reason_action_loop <- memory : request
+
+memory <-> agent.memory_loop : reason dream update
+
+agent: {
+    reason_action_loop
+    memory_loop
+    # define :{
+    #     system_md
+    #     user_md
+    # }
+    # define -> harness
+}
+
+work :{
+    Tool
+    Result
+}
+
+memory :{
+    Working_Memory
+    Sematic_Memory
+    Persistent_Memory
+}
+
+# note1 :{
+#     nt:|md
+#     - Some one say Work/Code as Memory.
+#     - That is for specific purpose Agent.
+#     - If you want more general agent. 
+#     - You need to keep memory about human.
+#     |
+# }
+
+# note2 :{
+#     nt:|md
+#     - Design by Interface
+#     |
+# }
+# 
+# note3 :{
+#   nt:|md
+#   - attention is all you need.
+#   - attention on which part of the work.
+#   |
+# }

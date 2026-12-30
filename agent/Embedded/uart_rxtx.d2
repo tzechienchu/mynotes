@@ -1,0 +1,137 @@
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: right
+
+# ---------- grouped styles ----------
+classes: {
+  fn: {
+    style: {
+      fill: "#E0E7FF"
+      stroke: "#3730A3"
+      stroke-width: 3
+      border-radius: 12
+      shadow: true
+    }
+  }
+
+  fn_body: {
+    style: {
+      fill: "#FEF3C7"
+      stroke: "#B45309"
+      stroke-width: 2
+      border-radius: 12
+      shadow: true
+    }
+  }
+
+  thread: {
+    style: {
+      fill: "#EDE9FE"
+      stroke: "#6D28D9"
+      stroke-width: 3
+      border-radius: 12
+      shadow: true
+    }
+  }
+
+  thread_inner: {
+    style: {
+      fill: "#F5F3FF"
+      stroke: "#7C3AED"
+      stroke-width: 1
+      border-radius: 10
+    }
+  }
+
+  data: {
+    style: {
+      fill: "#D1FAE5"
+      stroke: "#047857"
+      stroke-width: 3
+      border-radius: 12
+      shadow: true
+    }
+  }
+}
+# ------------------------------------
+
+title: UART TX/RX
+
+Fns: {
+  class: fn
+
+  Open
+  Close
+  Read
+  Write
+}
+
+Data: {
+  class: data
+
+  Ring_Buffer
+}
+
+Open_Seq: {
+  class: fn_body
+
+  Check_Exist_Device
+  Open_Device_At_BoudRate
+  Create_Ring_Buffer
+  Start_RX_Read_Thread
+
+  Check_Exist_Device -> Open_Device_At_BoudRate -> Create_Ring_Buffer-> Start_RX_Read_Thread
+}
+
+Close_Seq: {
+  class: fn_body
+
+  Stop_RX_Read_Thread
+  Close_Device
+  Destroy_Queue
+
+  Stop_RX_Read_Thread -> Close_Device -> Destroy_Queue
+}
+
+RX_Read_Thread: {
+  class: thread
+
+  Loop: {
+    class: thread_inner
+
+    Check_RX
+    Read_To_Ring_If_Data
+    Delay_1MS
+
+    Check_RX -> Read_To_Ring_If_Data -> Delay_1MS -> Check_RX: repeat
+  }
+}
+
+Read_Seq: {
+  class: fn_body
+
+  Read_From_Ring_Buffer
+}
+
+Write_Seq: {
+  class: fn_body
+
+  Write_To_TX
+}
+
+Fns.Open -> Open_Seq: invokes
+Fns.Close -> Close_Seq: invokes
+Fns.Read -> Read_Seq: invokes
+Fns.Write -> Write_Seq: invokes
+
+Open_Seq.Create_Ring_Buffer -> Data.Ring_Buffer: creates
+Open_Seq.Start_RX_Read_Thread -> RX_Read_Thread: spawns
+
+RX_Read_Thread.Loop.Read_To_Ring_If_Data -> Data.Ring_Buffer: enqueue
+Data.Ring_Buffer -> Read_Seq.Read_From_Ring_Buffer: dequeue
+
+Close_Seq.Destroy_Queue -> Data.Ring_Buffer: destroys

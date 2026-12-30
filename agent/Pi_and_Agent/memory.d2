@@ -1,0 +1,27 @@
+direction: up
+
+Harness :{
+    Context_Manager :{
+    fn :|md
+    - Select :Pick the memory that related 
+    - Compress :Summary of session in well structure form
+    - Isolate :Well form structure of the Context Windows
+    - Write :Write the import thing to memory
+    |
+    }
+}
+
+Logs
+
+Stores :{
+    Sematic_Memory
+    Persistent_Memory 
+}
+
+Harness.Memory_Subsystem -> Logs :Every Operation
+
+Harness.Memory_Subsystem -> Stores.Sematic_Memory : extract and write
+Harness.Memory_Subsystem -> Stores.Persistent_Memory : update
+
+Harness.Context_Manager -> LLM : Select
+LLM -> Harness.Memory_Subsystem : Response and Tool Calls

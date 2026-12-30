@@ -1,0 +1,37 @@
+# Configuration
+TARGET      ?= target.py
+BUILD_DIR   ?= build
+BOARD       ?= ice40_board
+TOP         ?= $(BOARD)
+FLASH_FLAGS ?= -b ice40_generic
+
+.PHONY: all sim build timing flash litex-server clean
+
+all: sim build
+
+# 1. Run Migen/LiteX unit simulations
+sim:
+	@echo "=== Running Simulations ==="
+	python3 -m unittest discover -s sim -p "test_*.py"
+
+# 2. Elaborate LiteX SoC, synthesize (Yosys), P&R (nextpnr-ice40), and pack bitstream
+build:
+	@echo "=== Building Gateware ==="
+	python3 $(TARGET) --build --output-dir=$(BUILD_DIR)/$(BOARD)
+
+# 3. Parse resource usage and Fmax from nextpnr-ice40 report
+timing:
+	@echo "=== Resource & Timing Summary ==="
+	@grep -E "ICESTORM_LC:|ICESTORM_RAM:|Max frequency" $(BUILD_DIR)/$(BOARD)/gateware/$(TOP).rpt || true
+
+# 4. Program FPGA SRAM (volatile) or Flash (add -f for SPI flash)
+flash:
+	@echo "=== Flashing Bitstream ==="
+	openFPGALoader $(FLASH_FLAGS) $(BUILD_DIR)/$(BOARD)/gateware/$(TOP).bin
+
+# 5. Start LiteX Wishbone bridge server (adjust UART/USB port as needed)
+litex-server:
+	litex_server --uart --uart-port=/dev/ttyUSB0 --uart-baudrate=115200
+
+clean:
+	rm -rf $(BUILD_DIR) *.vcd __pycache__

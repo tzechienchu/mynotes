@@ -1,0 +1,161 @@
+# SmartZynq SP2 FPGA Development Board Block Diagram v4
+# Comprehensive Diagram including PS & PL Dedicated Crystal Oscillators (XTALs), Ethernet EMIO routing, and Peripherals
+
+direction: right
+
+title: SmartZynq SP2 FPGA Block Diagram (v4 - Clocking & Subsystem Detail) {
+  shape: text
+  style: {
+    font-size: 24
+    bold: true
+  }
+}
+
+# Clocking Subsystem & Crystal Oscillators
+clock_sources: Clock Sources & Crystal Oscillators (XTALs) {
+  style: {
+    fill: "#FEFCBF"
+    stroke: "#D69E2E"
+    stroke-width: 2
+  }
+
+  ps_xtal: PS Main Clock XTAL \n 33.333 MHz (Pin F7 / Bank 500) {
+    shape: oval
+    style.fill: "#E2E8F0"
+    style.stroke: "#4A5568"
+  }
+
+  pl_xtal: PL System Clock Oscillator \n 50.000 MHz (Pin M19 / Bank 34) {
+    shape: oval
+    style.fill: "#FEFCBF"
+    style.stroke: "#D69E2E"
+  }
+
+  eth_xtal: Ethernet PHY Reference XTAL \n 25.000 MHz {
+    shape: oval
+    style.fill: "#C6F6D5"
+    style.stroke: "#2F855A"
+  }
+
+  usb_xtal: USB Debug Bridge XTAL \n 12.000 MHz {
+    shape: oval
+    style.fill: "#E9D8FD"
+    style.stroke: "#6B46C1"
+  }
+}
+
+# Subsystem 1: Detailed PS-to-PL Ethernet Interconnect Sub-Diagram
+ethernet_connection_detail: Vivado Block Design Architecture: PS GEM0 to PL Ethernet PHY {
+  style: {
+    fill: "#F0F4F8"
+    stroke: "#1A365D"
+    stroke-width: 2
+  }
+
+  # Processing System MAC Block
+  ps_gem0_mac: Zynq PS GEM0 Hardware MAC \n (Base: 0xe000b000 / IRQ 27) {
+    style.fill: "#BEE3F8"
+    style.stroke: "#2B6CB0"
+    
+    gmii_tx: GMII TX Signals \n (TXD[7:0], TX_EN, TX_ER, TX_CLK)
+    gmii_rx: GMII RX Signals \n (RXD[7:0], RX_DV, RX_ER, RX_CLK)
+    mdio_bus: MDIO Management Bus \n (MDC, MDIO_I, MDIO_O, MDIO_T)
+  }
+
+  # EMIO Boundary
+  emio_boundary: Zynq EMIO Interconnect Boundary {
+    shape: rectangle
+    style.fill: "#E2E8F0"
+    style.stroke: "#4A5568"
+  }
+
+  # PL Logic Subsystem
+  pl_ethernet_logic: PL Block Design (Vivado Logic) {
+    style.fill: "#FEFCBF"
+    style.stroke: "#D69E2E"
+
+    gmii_rgmii_core: GMII-to-RGMII IP Core / DDR Buffers \n (Converts GMII 8-bit @ 125MHz to RGMII 4-bit DDR) {
+      shape: rectangle
+      style.fill: "#FEEBC8"
+    }
+
+    pl_io_buffers: PL Bank 13 I/O Buffers (OBUF / IBUF / IOBUF) {
+      shape: rectangle
+    }
+  }
+
+  # Physical External PHY & Connector
+  ext_phy_subsys: Hardware PCB Connections {
+    style.fill: "#EDF2F7"
+
+    rtl8211e_phy: Realtek RTL8211E Gigabit Ethernet PHY {
+      shape: rectangle
+      style.fill: "#C6F6D5"
+      style.stroke: "#2F855A"
+    }
+
+    rj45_connector: RJ45 Connector (MagJack) {
+      shape: rectangle
+      style.fill: "#E2E8F0"
+    }
+  }
+
+  # Internal Detail Flow Connections
+  ps_gem0_mac.gmii_tx -> emio_boundary: Internal GMII TX
+  ps_gem0_mac.gmii_rx <- emio_boundary: Internal GMII RX
+  ps_gem0_mac.mdio_bus <-> emio_boundary: MDIO Control
+
+  emio_boundary -> pl_ethernet_logic.gmii_rgmii_core: EMIO ENET0 Port Signals
+  pl_ethernet_logic.gmii_rgmii_core -> pl_ethernet_logic.pl_io_buffers: RGMII DDR & MDIO Signals
+
+  pl_ethernet_logic.pl_io_buffers <-> ext_phy_subsys.rtl8211e_phy: PL Bank 13 Physical Pins \n (TXD: E21,F21,F22,G20 | TXC: D21 | TX_CTL: G22 \n RXD: A22,A18,A19,B20 | RXC: B19 | RX_CTL: A21 \n MDIO: H22 | MDC: G21)
+  ext_phy_subsys.rtl8211e_phy <-> ext_phy_subsys.rj45_connector: 4 Differential MDI Pairs (1000BASE-T)
+}
+
+# Subsystem 2: Complete Board System Context
+zynq_soc: Xilinx Zynq-7000 SoC (XC7Z010 / XC7Z020) {
+  style: {
+    fill: "#EBF8FF"
+    stroke: "#2B6CB0"
+  }
+
+  ps: Processing System (PS) {
+    arm_cores: Dual ARM Cortex-A9 @ 667 MHz
+    ddr_ctrl: DDR3 Controller (Bank 502)
+    qspi_ctrl: QSPI Flash (MIO 0-6)
+    sdio_ctrl: SDIO MicroSD (MIO 39-48)
+    usb_ulpi: USB ULPI PHY (MIO 28-38)
+    ps_uart: PS UART1 (ttyPS0)
+  }
+
+  pl: Programmable Logic (PL) {
+    pl_clk_in: PL Clock Input (Pin M19 / Bank 34)
+    lcd_ctrl: 1.3" SPI LCD (N15,M15,P15,R15,L16)
+    hdmi_tx: TMDS HDMI (J29)
+    pl_gpio: LEDs (P20,P21) & Keys (K21,J20)
+    pl_i2c: I2C EEPROM (R20,R21)
+    headers: Headers J5 & J6 (68 PL GPIOs)
+  }
+}
+
+# External Board Peripherals
+board_peripherals: Board Peripherals {
+  ddr3_ram: 512 MB DDR3 SDRAM { shape: cylinder }
+  qspi_chip: 16 MB QSPI Flash { shape: document }
+  sd_slot: MicroSD Card Slot { shape: package }
+  usb_chip: USB PHY & Type-C OTG { shape: rectangle }
+  ft2232h: FT2232HQ JTAG/UART Debug { shape: rectangle }
+}
+
+# Clock Connections
+clock_sources.ps_xtal -> zynq_soc.ps: PS_CLK 33.333 MHz (Pin F7)
+clock_sources.pl_xtal -> zynq_soc.pl.pl_clk_in: PL System Clock 50.000 MHz (Pin M19)
+clock_sources.eth_xtal -> ethernet_connection_detail.ext_phy_subsys.rtl8211e_phy: 25.000 MHz Reference Clock
+clock_sources.usb_xtal -> board_peripherals.ft2232h: 12.000 MHz Reference Clock
+
+# System Level Connections
+zynq_soc.ps.ddr_ctrl <-> board_peripherals.ddr3_ram: DDR3 Bus
+zynq_soc.ps.qspi_ctrl <-> board_peripherals.qspi_chip: MIO 0-6
+zynq_soc.ps.sdio_ctrl <-> board_peripherals.sd_slot: MIO 39-48
+zynq_soc.ps.usb_ulpi <-> board_peripherals.usb_chip: MIO 28-38
+zynq_soc.ps.ps_uart <-> board_peripherals.ft2232h: Serial ttyPS0

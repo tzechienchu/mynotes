@@ -1,0 +1,38 @@
+vars: {
+  d2-config: {
+    layout-engine: elk
+  }
+}
+
+direction: right
+
+pico :{
+    core1: {
+        USB
+        MCP: {
+           fn:|md
+               - list_tools
+               - led_flash
+               - led_off
+           |
+        }
+        USB -> JSON_Parse -> MCP -> EventQ
+    }
+    core2: {
+        Main_Loop :{
+            EventQ
+            IO_Fns
+        }
+    }
+    core1.EventQ <-> core2.Main_Loop.EventQ
+}
+
+host :{
+    Serial
+    Stdio
+    Network
+}
+
+pico.core1.USB -> Host.Serial 
+Host.Serial -> Host.Stdio -> Agent
+Host.Serial -> Host.Network -> Agent

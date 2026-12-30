@@ -1,0 +1,49 @@
+direction: right
+
+title: {
+  label: "ZynqSOC"
+  near: top-center
+  shape: text
+  style.font-size: 22
+  style.bold: true
+}
+
+Zynq: {
+    PS: {
+        A9_Core1
+        A9_Core2
+        GigE
+        MIO
+    }
+    PL: {
+        EMIO
+        FPGA
+    }
+}
+
+FT2232: {
+    UART
+    JTAG
+}
+
+Config: {
+    QSPI_16MB
+    TF_Card
+}
+OSC_33M -> Zynq.PS
+OSC_50M -> Zynq.PL
+
+Config.QSPI_16MB -> Zynq.PS
+Config.TF_Card -> Zynq.PS
+
+DDR_MT41K256M16 <-> Zynq.PS
+
+FT2232.UART <-> Zynq.PL
+FT2232.JTAG <-> Zynq.PS
+USB_Host -> Zynq.PS
+
+Header_A -> Zynq.PL : Bank33
+Header_B -> Zynq.PL : Bank35
+
+PHY_RT18211e -> Zynq.PL.EMIO
+Zynq.PL.EMIO -> Zynq.PS.MIO -> Zynq.PS.GigE

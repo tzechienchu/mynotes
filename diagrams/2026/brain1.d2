@@ -1,0 +1,137 @@
+# Opal Kelly SYZYGY Brain-1 Hardware Block Diagram
+direction: right
+
+classes: {
+  ps_domain: {
+    style: {
+      fill: "#e3f2fd"
+      stroke: "#1565c0"
+      stroke-width: 2
+      border-radius: 6
+    }
+  }
+  pl_domain: {
+    style: {
+      fill: "#f3e5f5"
+      stroke: "#7b1fa2"
+      stroke-width: 2
+      border-radius: 6
+    }
+  }
+  ps_io: {
+    style: {
+      fill: "#e8f5e9"
+      stroke: "#2e7d32"
+      stroke-width: 1
+      border-radius: 4
+    }
+  }
+  pl_io: {
+    style: {
+      fill: "#fff3e0"
+      stroke: "#ef6c00"
+      stroke-width: 1
+      border-radius: 4
+    }
+  }
+  power_domain: {
+    style: {
+      fill: "#ffebee"
+      stroke: "#c62828"
+      stroke-width: 1
+      border-radius: 4
+    }
+  }
+}
+
+# Power Subsystem
+power_sys: "Power Subsystem" {
+  dc_jack: "DC Power Jack\n(4.5V - 18V VDC)" { class: power_domain }
+  regulators: "High-Efficiency\nSwitching Regulators" { class: power_domain }
+  dc_jack -> regulators: "Raw VDC"
+}
+
+# Zynq-7000 SoC Core
+zynq_soc: "Xilinx Zynq-7000 SoC (XC7Z012S-1CLG485C)" {
+  style: {
+    fill: "#fafafa"
+    stroke: "#37474f"
+    stroke-width: 2
+  }
+
+  ps: "Processing System (PS)" {
+    class: ps_domain
+    cpu: "ARM Cortex-A9 Core\n(650 MHz / NEON / FPU)"
+    mem_ctl: "32-bit DDR3\nMemory Controller"
+    ps_periph_ctrl: "PS Peripheral Controllers\n(GigE MAC, USB OTG, SDIO, UART)"
+    ps_clk: "Clock & PLL Logic\n(50 MHz Ref Clock)"
+  }
+
+  axi_bus: "High-Performance AXI Interconnect\n(HP / GP AXI Ports)" {
+    style: {
+      fill: "#fff9c4"
+      stroke: "#fbc02d"
+      stroke-width: 2
+    }
+  }
+
+  pl: "Programmable Logic (PL)" {
+    class: pl_domain
+    fpga_fabric: "Artix-7 FPGA Logic\n(55k LC / 2.5Mb BRAM / 120 DSP)"
+    gtx_tile: "Gigabit Transceiver\n(GTP/GTX Tile)"
+    smartvio_mgr: "SmartVIO Controller\n(2 Power Groups)"
+  }
+
+  ps.cpu -> axi_bus
+  axi_bus -> pl.fpga_fabric
+  ps.mem_ctl <-> axi_bus: "AXI High-Speed"
+}
+
+# PS Dedicated External I/O & Peripherals
+ps_peripherals: "PS Dedicated I/O" {
+  style: {
+    fill: "#f1f8e9"
+    stroke: "#33691e"
+  }
+
+  ddr3_ram: "1 GiB DDR3 SDRAM\n(Micron 32-bit @ 533 MHz)" { class: ps_io }
+  gige_phy: "1 Gbps Ethernet PHY\n+ RJ-45 Connector" { class: ps_io }
+  usb_otg: "USB 2.0 Type-C OTG\n(Host / Device PHY)" { class: ps_io }
+  uart_bridge: "FTDI USB-to-UART Bridge\n(Mini-B Console)" { class: ps_io }
+  sd_card: "MicroSD Card Slot\n(Linux Boot / OS)" { class: ps_io }
+  osc_50mhz: "50 MHz Low-Jitter\nOscillator" { class: ps_io }
+  jtag_hdr: "JTAG Header" { class: ps_io }
+}
+
+# PL Dedicated External I/O & Connectors
+pl_peripherals: "PL I/O & Expansion" {
+  style: {
+    fill: "#fff8e1"
+    stroke: "#e65100"
+  }
+
+  syzygy_std1: "SYZYGY Standard Port 1" { class: pl_io }
+  syzygy_std2: "SYZYGY Standard Port 2" { class: pl_io }
+  syzygy_std3: "SYZYGY Standard Port 3" { class: pl_io }
+  syzygy_txr: "SYZYGY Transceiver Port" { class: pl_io }
+  user_leds: "8x User LEDs" { class: pl_io }
+}
+
+# Inter-Subsystem Connections
+power_sys.regulators -> zynq_soc: "Core & Aux Power Rails"
+power_sys.regulators -> pl_peripherals.syzygy_std1: "SmartVIO Power Rails"
+
+ps_peripherals.osc_50mhz -> zynq_soc.ps.ps_clk: "50 MHz Clock Input"
+zynq_soc.ps.mem_ctl <-> ps_peripherals.ddr3_ram: "32-bit DDR3 Bus"
+zynq_soc.ps.ps_periph_ctrl <-> ps_peripherals.gige_phy: "RGMII"
+zynq_soc.ps.ps_periph_ctrl <-> ps_peripherals.usb_otg: "ULPI / USB"
+zynq_soc.ps.ps_periph_ctrl <-> ps_peripherals.uart_bridge: "UART TX/RX"
+zynq_soc.ps.ps_periph_ctrl <-> ps_peripherals.sd_card: "SDIO"
+ps_peripherals.jtag_hdr -> zynq_soc.ps: "JTAG Port"
+
+zynq_soc.pl.fpga_fabric <-> pl_peripherals.syzygy_std1: "SYZYGY I/O (118 Pins Total)"
+zynq_soc.pl.fpga_fabric <-> pl_peripherals.syzygy_std2
+zynq_soc.pl.fpga_fabric <-> pl_peripherals.syzygy_std3
+zynq_soc.pl.gtx_tile <-> pl_peripherals.syzygy_txr: "Gigabit Transceiver Channels"
+zynq_soc.pl.smartvio_mgr -> pl_peripherals.syzygy_std1: "VIO Voltage Control (Group 1/2)"
+zynq_soc.pl.fpga_fabric -> pl_peripherals.user_leds: "GPIO Outputs"

@@ -1,0 +1,208 @@
+vars: {
+  d2-config: {
+    layout-engine: elk
+    theme: 0
+  }
+}
+
+direction: right
+
+title: Multi-Agent Architecture Patterns {
+  shape: text
+  near: top-center
+  style: {
+    font-size: 24
+    bold: true
+  }
+}
+
+classes: {
+  agent: {
+    shape: rectangle
+    style: {
+      border-radius: 6
+      fill: "#E8F1FA"
+      stroke: "#2B6CB0"
+      stroke-width: 2
+    }
+  }
+  orchestrator: {
+    shape: rectangle
+    style: {
+      border-radius: 6
+      fill: "#FEF3C7"
+      stroke: "#D97706"
+      stroke-width: 2
+      bold: true
+    }
+  }
+  state: {
+    shape: cylinder
+    style: {
+      fill: "#ECFDF5"
+      stroke: "#059669"
+      stroke-width: 2
+    }
+  }
+  human: {
+    shape: person
+    style: {
+      fill: "#FCE7F3"
+      stroke: "#DB2777"
+      stroke-width: 2
+    }
+  }
+  group_box: {
+    style: {
+      stroke-dash: 4
+      border-radius: 8
+      fill: "#FAFAFA"
+      stroke: "#9CA3AF"
+    }
+  }
+}
+
+# 1. Pipeline & Routing
+flow_group: "1. Deterministic & Parallel Flow" {
+  class: group_box
+
+  seq: "Sequential Pipeline" {
+    a1: Agent A {class: agent}
+    a2: Agent B {class: agent}
+    a3: Agent C {class: agent}
+    a1 -> a2 -> a3: "output -> input"
+  }
+
+  fanout: "Router / Fan-Out & Gather" {
+    router: Router {class: orchestrator}
+    w1: Security {class: agent}
+    w2: Perf {class: agent}
+    w3: Style {class: agent}
+    agg: Aggregator {class: orchestrator}
+
+    router -> w1
+    router -> w2
+    router -> w3
+    w1 -> agg
+    w2 -> agg
+    w3 -> agg
+  }
+}
+
+# 2. Central Control & Hierarchy
+control_group: "2. Central Control & Hierarchy" {
+  class: group_box
+
+  sup: "Orchestrator - Subagent" {
+    orch: Orchestrator {class: orchestrator}
+    sub1: Subagent 1 {class: agent}
+    sub2: Subagent 2 {class: agent}
+
+    orch <-> sub1: "tool call / result"
+    orch <-> sub2: "tool call / result"
+  }
+
+  hier: "Hierarchical Decomposition" {
+    Head: Head Planner {class: orchestrator}
+    mid1: Domain Lead A {class: orchestrator}
+    mid2: Domain Lead B {class: orchestrator}
+    leaf1: Worker 1 {class: agent}
+    leaf2: Worker 2 {class: agent}
+    leaf3: Worker 3 {class: agent}
+
+    Head <-> mid1
+    Head <-> mid2
+    mid1 <-> leaf1
+    mid1 <-> leaf2
+    mid2 <-> leaf3
+  }
+}
+
+# 3. State Transfer & Iteration
+state_iter_group: "3. State Transfer & Feedback Loops" {
+  class: group_box
+
+  handoff: "Handoffs (Control Transfer)" {
+    triage: Triage Agent {class: agent}
+    billing: Billing Agent {class: agent}
+    tech: Tech Agent {class: agent}
+
+    triage -> billing: "handoff(state)"
+    triage -> tech: "handoff(state)"
+    billing -> tech: "escalate(state)"
+  }
+
+  critic: "Generator - Verifier / Critic Loop" {
+    gen: Generator {class: agent}
+    ver: Verifier / Critic {class: orchestrator}
+    done: Done {
+      shape: oval
+      style.fill: "#D1FAE5"
+    }
+
+    gen -> ver: "artifact"
+    ver -> gen: "fail + feedback\n(max_iter)" {
+      style.stroke-dash: 3
+      style.stroke: "#DC2626"
+    }
+    ver -> done: "pass"
+  }
+}
+
+# 4. Shared Memory & Decentralized
+collab_group: "4. Shared State & Decentralized" {
+  class: group_box
+
+  blackboard: "Blackboard / Event Bus" {
+    store: "Shared State / Bus" {class: state}
+    p1: Agent 1 {class: agent}
+    p2: Agent 2 {class: agent}
+    p3: Agent 3 {class: agent}
+
+    p1 <-> store: "read / write / pub-sub"
+    p2 <-> store: "read / write / pub-sub"
+    p3 <-> store: "read / write / pub-sub"
+  }
+
+  team: "Agent Teams / Debate" {
+    m1: Agent A {class: agent}
+    m2: Agent B {class: agent}
+    m3: Agent C {class: agent}
+
+    m1 <-> m2: "critique"
+    m2 <-> m3: "critique"
+    m3 <-> m1: "critique"
+  }
+}
+
+# 5. Governance & Boundaries
+gov_group: "5. Governance & Protocol Boundaries" {
+  class: group_box
+
+  hitl: "Human-in-the-Loop" {
+    ag: Agent {class: agent}
+    gate: Approval Gate {
+      shape: diamond
+      style.fill: "#FEF3C7"
+    }
+    usr: Human {class: human}
+    exec: Irreversible Action {
+      shape: hexagon
+      style.fill: "#FEE2E2"
+    }
+
+    ag -> gate: "propose"
+    gate -> usr: "interrupt"
+    usr -> gate: "approve / reject"
+    gate -> exec: "authorized"
+  }
+
+  proto: "Protocol Boundaries" {
+    host: Host Agent {class: orchestrator}
+    mcp: "MCP Server\n(Tools & Data)" {class: state}
+    ext: "External Black-Box Agent\n(A2A Contract)" {class: agent}
+
+    host <-> mcp: "MCP (tool execution)"
+    host <-> ext: "A2A (task delegation)"
+  }
+}

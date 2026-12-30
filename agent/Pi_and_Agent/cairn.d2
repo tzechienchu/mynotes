@@ -1,0 +1,56 @@
+
+direction: right
+
+title: Cairn Memory Architecture {
+  near: top-center
+}
+
+agents: AI Agent Clients {
+  style.fill: "#e1f5fe"
+  claude: Claude Code
+  codex: OpenAI Codex
+}
+
+mcp_layer: Cairn MCP Engine {
+  style.fill: "#f3e5f5"
+  mcp_server: MCP Server (cairn-local / Cloud)
+  
+  tools: MCP Tools {
+    remember: remember_memory
+    search: find_memory_candidates / recall_memory
+    inspect: inspect_memory / read_memory_context
+    manage: correct_memory / forget_memory
+  }
+}
+
+storage: Memory Store (3-Layer Cairn) {
+  style.fill: "#e8f5e9"
+  
+  conversations: 1. Conversations Layer {
+    description: Raw searchable transcripts (Auto-saved)
+  }
+  
+  memories: 2. Memories Layer {
+    description: Curated facts + Source Receipts
+  }
+  
+  cards: 3. Cards Layer {
+    description: Topic pages & vector-indexed summaries
+  }
+}
+
+deployments: Deployment Modes {
+  style.fill: "#fff3e0"
+  local: Local Mode (SQLite DB ~/.cairn-memory/)
+  cloud: Cloud Mode (cairn.ink Account & Auto-Injection)
+}
+
+agents.claude -> mcp_layer.mcp_server: Call Memory Tools / Stream Turns
+agents.codex -> mcp_layer.mcp_server: Call Memory Tools / Stream Turns
+
+mcp_layer.mcp_server -> storage.conversations: Auto-log turn text
+mcp_layer.mcp_server -> storage.memories: Save/Update facts with Source Receipts
+mcp_layer.mcp_server -> storage.cards: Build topic pages & embeddings
+
+storage -> deployments.local: Persist locally (Offline SQLite)
+storage -> deployments.cloud: Sync across machines (cairn.ink)
