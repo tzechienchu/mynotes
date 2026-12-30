@@ -2,6 +2,89 @@
 
 ## Agent and Harness
 
+### MemKernel
+
+[MemKernel](https://github.com/flufy3d/MemKernel)
+
+128 KB of memory cut DeepSeek's input tokens by 98.6%. Same score.
+
+---
+
+### Cognee - The Free Open-Source AI Memory Platform for Agents
+
+[Cognee](https://github.com/topoteretes/cognee)
+
+Cognee is a free open-source AI memory platform that gives AI agents persistent long-term memory across sessions. Turn documents, code, and conversations into a self-hosted knowledge graph your agents can search and reuse.
+
+Bring an LLM API key for the full experience.
+No key? Cognee also runs for free on your CPU with small local models.
+
+[Why We Built Agent Memory on Postgres, Not Markdown](https://www.youtube.com/watch?v=eNhiHP7t5bo)
+
+---
+
+### PLAYBOOK.md
+
+[Playbook](https://github.com/PLAYBOOK-md)
+
+An open specification for multi-step AI workflows written in plain markdown.
+
+PLAYBOOK.md defines a portable, human-readable format for repeatable AI workflows. If you can write a README, you can write a playbook.
+
+---
+
+### Context Inspector: Measuring Context Quality Before the LLM Call
+
+🌐[Context Inspector: Measuring Context Quality Before the LLM Call](https://americanexpress.io/context-inspector-measuring-context-quality-before-the-llm-call/)
+
+---
+
+### Pi Roam
+
+🎬[Meet Pi Roam](https://www.youtube.com/watch?v=X0r7XASi8yw)
+
+🌐[Pi Roam](https://pi.dev/roam)
+
+Pi Roam is a shared space to craft software around the way you work, live and play. It can be a coding agent tuned to your workflow, an agentic email and calendar workstation you share with your partner or a computer game you build with your kids.
+
+---
+
+### Next-Concept Modeling: Fast, Parallel Coarse-to-Fine Text Generation
+
+📚[Next-Concept Modeling: Fast, Parallel Coarse-to-Fine Text Generation](../papers/2026/Next-Concept%20Modeling.pdf)
+
+💾[NCM](https://github.com/HazyResearch/ncm)
+
+🌐[NCM Lab](https://github.com/yrangana/ncm-lab)
+
+This is Huge ?
+
+---
+
+### GEPA Optimize any text parameter — prompts, code, agent architectures, configurations
+
+[GEPA](https://github.com/gepa-ai/gepa)
+
+GEPA (Genetic-Pareto) is a framework for optimizing any system with textual parameters against any evaluation metric. Unlike RL or gradient-based methods that collapse execution traces into a single scalar reward, GEPA uses LLMs to read full execution traces — error messages, profiling data, reasoning logs — to diagnose why a candidate failed and propose targeted fixes. Through iterative reflection, mutation, and Pareto-aware selection, GEPA evolves high-performing variants with minimal evaluations.
+
+---
+
+### How Senior Engineers code with AI: 7 Iron Rules
+
+🎬[How Senior Engineers code with AI: 7 Iron Rules](https://www.youtube.com/watch?v=J9Mto-SW6VA)
+
+What you'll learn:
+
+- Why your context window has a smart zone and a dumb zone, and why code should be the biggest part of it
+- Why prose engineering and "comments for everything" make your agent worse with every version
+- The inverted testing pyramid, and how to stop agents from gaming your tests with separate sub-agents
+- How to estimate the blast radius of a change to decide when you still need to read the code
+- How to hand off work between short, focused sessions, and which model to use for each task
+- Why agents cause Architectural drift, and the verification layers you need beyond tests
+- How to back-propagate every bug into your linter rules, tests and hooks to build a software factory
+
+---
+
 ### Sysematic A compound-engineering loop for your AI.
 
 🌐[Sysematic](https://fro.bot/systematic/)

@@ -2,6 +2,14 @@
 
 ## 2026
 
+### Harness Loop AI Drive Development
+
+![](../books/images/2026/IMG_0055.jpg)
+
+2026-067
+
+---
+
 ### AI Harness Engineering (2026)
 
 ![](../books/images/2026/IMG_0054.jpg)

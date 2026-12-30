@@ -1,0 +1,31 @@
+direction: right
+
+title: {
+  label: "Memory and Harness"
+  near: top-center
+  shape: text
+  style.font-size: 22
+  style.bold: true
+}
+
+memory: {
+    History
+    Semantic
+    Procedural
+    Context
+    History -> LLM
+    LLM -> Semantic -> Context
+    LLM -> Procedural:Code_Gen 
+    Procedural -> Context
+}
+
+memory.Context -> harness.Agent
+
+harness: {
+    Agent -> LLM
+    LLM -> Agent
+}
+
+harness.Agent <-> Enviroment
+
+Enviroment -> memory.History
